@@ -1,0 +1,79 @@
+Project dw_car_rental {
+  database_type: 'SQL Server'
+  Note: 'Basis data PT DW Car Rental AnimalLand'
+}
+
+Table cabang {
+  id_cabang int [pk, increment]
+  nama_cabang varchar(100) [not null]
+  alamat varchar(255) [not null]
+  telepon varchar(20)
+}
+
+Table jenis_mobil {
+  id_jenis int [pk, increment]
+  nama_jenis varchar(50) [not null]
+  kapasitas int [not null, note: 'jumlah penumpang']
+  tarif_sewa_per_hari decimal(12,2) [not null]
+  tarif_denda_per_hari decimal(12,2) [not null]
+}
+
+Table mobil {
+  id_mobil int [pk, increment]
+  plat_nomor varchar(15) [not null, unique]
+  merk varchar(50) [not null]
+  model varchar(50) [not null]
+  tahun int
+  status varchar(20) [not null, default: 'TERSEDIA', note: 'TERSEDIA | DISEWA | PERAWATAN']
+  id_jenis int [not null]
+  id_cabang int [not null, note: 'cabang asal; pengembalian harus di cabang ini']
+}
+
+Table member {
+  id_member int [pk, increment]
+  nama varchar(100) [not null]
+  no_identitas varchar(30) [not null, unique]
+  telepon varchar(20) [not null]
+  email varchar(100)
+  alamat varchar(255)
+  tgl_daftar date [not null, default: `GETDATE()`]
+}
+
+Table pegawai {
+  id_pegawai int [pk, increment]
+  nama varchar(100) [not null]
+  username varchar(50) [not null, unique]
+  password_hash varchar(255) [not null]
+  role varchar(20) [not null, note: 'ADMIN | PETUGAS']
+  id_cabang int [not null]
+}
+
+Table transaksi_sewa {
+  id_transaksi int [pk, increment]
+  id_member int [not null]
+  id_mobil int [not null]
+  id_pegawai int [not null]
+  tgl_pinjam datetime [not null]
+  tgl_rencana_kembali datetime [not null]
+  tgl_kembali_aktual datetime [note: 'NULL selama mobil belum dikembalikan']
+  total_sewa decimal(12,2) [not null, default: 0]
+  denda decimal(12,2) [not null, default: 0]
+  status varchar(20) [not null, default: 'BERJALAN', note: 'BERJALAN | SELESAI']
+}
+
+Table kondisi_mobil {
+  id_kondisi int [pk, increment]
+  id_transaksi int [not null]
+  tipe_catatan varchar(10) [not null, note: 'SEBELUM | SESUDAH']
+  deskripsi varchar(255) [not null]
+  path_foto varchar(255) [not null, note: 'path/link foto, bukan BLOB']
+  waktu_catat datetime [not null, default: `GETDATE()`]
+}
+
+Ref: mobil.id_jenis > jenis_mobil.id_jenis
+Ref: mobil.id_cabang > cabang.id_cabang
+Ref: pegawai.id_cabang > cabang.id_cabang
+Ref: transaksi_sewa.id_member > member.id_member
+Ref: transaksi_sewa.id_mobil > mobil.id_mobil
+Ref: transaksi_sewa.id_pegawai > pegawai.id_pegawai
+Ref: kondisi_mobil.id_transaksi > transaksi_sewa.id_transaksi
