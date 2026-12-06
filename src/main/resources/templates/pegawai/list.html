@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section}, 'pegawai')}">
+<head>
+    <title>Daftar Pegawai - DW Car Rental</title>
+</head>
+<body>
+<section>
+    <div class="page-header">
+        <h1>Daftar Pegawai</h1>
+    </div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nama</th>
+                <th>Username</th>
+                <th>Peran</th>
+                <th>Cabang</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="p : ${daftarPegawai}">
+                <td th:text="${p.nama}">Admin Pusat</td>
+                <td th:text="${p.username}">admin</td>
+                <td th:text="${p.role}">ADMIN</td>
+                <td th:text="${p.cabang.namaCabang}">Cabang Pusat</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+</body>
+</html>

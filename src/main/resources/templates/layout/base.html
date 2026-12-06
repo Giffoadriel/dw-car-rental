@@ -10,8 +10,10 @@
 <header class="navbar">
     <div class="brand">DW Car Rental</div>
     <div class="navbar-user">
-        <span>Pegawai (ADMIN)</span>
-        <button class="btn btn-secondary" type="button" disabled>Keluar</button>
+        <span th:text="${sesi.nama + ' (' + sesi.role + ')'}">Admin Pusat (ADMIN)</span>
+        <form th:action="@{/logout}" method="post">
+            <button class="btn btn-secondary" type="submit">Keluar</button>
+        </form>
     </div>
 </header>
 <div class="shell">
@@ -23,7 +25,7 @@
             <span class="menu-label">Sprint 2</span>
             <span class="menu-item disabled">Member</span>
             <span class="menu-item disabled">Transaksi</span>
-            <span class="menu-item disabled">Pegawai</span>
+            <a th:if="${sesi.admin}" th:href="@{/pegawai}" class="menu-item" th:classappend="${active == 'pegawai'} ? 'active'">Pegawai</a>
         </nav>
     </aside>
     <main class="content">
