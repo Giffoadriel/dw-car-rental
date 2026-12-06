@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Masuk - DW Car Rental</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="login-page">
+<div class="login-card">
+    <h1>DW Car Rental</h1>
+    <p class="muted">Masuk sebagai pegawai</p>
+    <form th:action="@{/login}" method="post">
+        <label for="username">Username</label>
+        <input id="username" name="username" type="text" th:value="${username}" required autofocus>
+        <label for="password">Password</label>
+        <input id="password" name="password" type="password" required>
+        <p class="error" th:if="${error}" th:text="${error}">Username atau password salah</p>
+        <button class="btn btn-block" type="submit">Masuk</button>
+    </form>
+</div>
+</body>
+</html>
