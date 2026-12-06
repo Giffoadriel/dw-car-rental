@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" th:fragment="layout(title, content, active)">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title th:replace="${title}">DW Car Rental</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+<header class="navbar">
+    <div class="brand">DW Car Rental</div>
+    <div class="navbar-user">
+        <span>Pegawai (ADMIN)</span>
+        <button class="btn btn-secondary" type="button" disabled>Keluar</button>
+    </div>
+</header>
+<div class="shell">
+    <aside class="sidebar">
+        <nav>
+            <a th:href="@{/mobil}" class="menu-item" th:classappend="${active == 'mobil'} ? 'active'">Mobil</a>
+            <a th:href="@{/cabang}" class="menu-item" th:classappend="${active == 'cabang'} ? 'active'">Cabang</a>
+            <hr>
+            <span class="menu-label">Sprint 2</span>
+            <span class="menu-item disabled">Member</span>
+            <span class="menu-item disabled">Transaksi</span>
+            <span class="menu-item disabled">Pegawai</span>
+        </nav>
+    </aside>
+    <main class="content">
+        <section th:replace="${content}">Isi halaman</section>
+    </main>
+</div>
+</body>
+</html>
