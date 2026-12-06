@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section}, 'cabang')}">
+<head>
+    <title>Daftar Cabang - DW Car Rental</title>
+</head>
+<body>
+<section>
+    <div class="page-header">
+        <h1>Daftar Cabang</h1>
+    </div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Nama cabang</th>
+                <th>Alamat</th>
+                <th>Telepon</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="cabang : ${daftarCabang}">
+                <td th:text="${cabang.namaCabang}">Cabang Pusat</td>
+                <td th:text="${cabang.alamat}">Jl. Dago No. 1</td>
+                <td th:text="${cabang.telepon}">022-111111</td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(daftarCabang)}">
+                <td colspan="3">Belum ada data cabang.</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+</body>
+</html>

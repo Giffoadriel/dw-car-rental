@@ -1,0 +1,71 @@
+:root {
+    --bg: #f3f4f6;
+    --white: #ffffff;
+    --border: #d1d5db;
+    --text: #111827;
+    --muted: #6b7280;
+    --dark: #374151;
+    --active: #e5e7eb;
+}
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    color: var(--text);
+    background: var(--bg);
+}
+.navbar {
+    position: fixed; top: 0; left: 0; right: 0;
+    height: 64px;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 0 24px;
+    background: var(--white);
+    border-bottom: 1px solid var(--border);
+}
+.brand { font-size: 18px; font-weight: 700; }
+.navbar-user { display: flex; align-items: center; gap: 16px; }
+.shell { display: flex; padding-top: 64px; min-height: 100vh; }
+.sidebar {
+    width: 240px;
+    padding: 16px;
+    background: var(--white);
+    border-right: 1px solid var(--border);
+}
+.sidebar nav { display: flex; flex-direction: column; gap: 4px; }
+.sidebar hr { width: 100%; margin: 12px 0 8px; border: 0; border-top: 1px solid var(--border); }
+.menu-item {
+    display: block;
+    padding: 10px 12px;
+    border-radius: 6px;
+    color: var(--text);
+    text-decoration: none;
+}
+.menu-item:hover { background: var(--bg); }
+.menu-item.active { background: var(--active); font-weight: 700; }
+.menu-item.disabled { color: var(--muted); opacity: 0.5; cursor: default; }
+.menu-label { padding: 0 12px; font-size: 12px; color: var(--muted); }
+.content { flex: 1; padding: 32px; }
+h1 { margin: 0; font-size: 24px; }
+.page-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--white);
+    border: 1px solid var(--border);
+}
+.table th, .table td { padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); }
+.table th { background: var(--bg); font-weight: 700; }
+.table tr:last-child td { border-bottom: 0; }
+.btn {
+    padding: 10px 16px;
+    border: 1px solid var(--dark);
+    border-radius: 6px;
+    background: var(--dark);
+    color: var(--white);
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+}
+.btn-secondary { background: var(--white); color: var(--text); border-color: var(--border); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
