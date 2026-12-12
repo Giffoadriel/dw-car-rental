@@ -30,5 +30,11 @@ Papan Kanban
 Trello: https://trello.com/b/FxMkZxco/dw-car-rental
 Kolom: Daftar Task, Antrian, Dikerjakan, Testing, Done.
 
-Cara Menjalankan:
-...................
+## Cara Menjalankan
+Prasyarat: JDK 21 (pastikan `JAVA_HOME` menunjuk ke JDK 21), PostgreSQL, Git.
+1. Clone repo.
+2. Buat database kosong bernama `dw_car_rental` di PostgreSQL.
+3. Jalankan skrip di `src/main/resources/db/` secara berurutan pada database itu: `01-schema.sql`, `02-seed.sql`, lalu `03-seed-akun.sql`.
+4. Salin `src/main/resources/local.properties.example` menjadi `src/main/resources/local.properties`, lalu isi password PostgreSQL.
+5. Dari folder utama proyek, jalankan: `./mvnw spring-boot:run` (Windows: `.\mvnw.cmd spring-boot:run`).
+6. Buka `http://localhost:8080`. Akun demo: `admin` / `admin123` atau `petugas` / `petugas123`.
