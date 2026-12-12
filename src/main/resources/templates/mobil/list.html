@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section}, 'mobil')}">
+<head>
+    <title>Daftar Mobil - DW Car Rental</title>
+</head>
+<body>
+<section>
+    <div class="page-header">
+        <h1>Daftar Mobil</h1>
+    </div>
+    <form class="filter" th:action="@{/mobil}" method="get">
+        <input type="text" name="kata" placeholder="Cari plat nomor..." th:value="${filterKata}">
+        <select name="cabang">
+            <option value="">Cabang: Semua</option>
+            <option th:each="c : ${daftarCabang}" th:value="${c.idCabang}" th:text="${c.namaCabang}"
+                    th:selected="${filterCabang != null and filterCabang == c.idCabang}">Cabang Pusat</option>
+        </select>
+        <select name="status">
+            <option value="">Status: Semua</option>
+            <option value="TERSEDIA" th:selected="${filterStatus == 'TERSEDIA'}">TERSEDIA</option>
+            <option value="DISEWA" th:selected="${filterStatus == 'DISEWA'}">DISEWA</option>
+            <option value="PERAWATAN" th:selected="${filterStatus == 'PERAWATAN'}">PERAWATAN</option>
+        </select>
+        <button class="btn" type="submit">Cari</button>
+        <a class="btn btn-secondary" th:href="@{/mobil}">Reset</a>
+    </form>
+    <div class="cards">
+        <div class="card"><span class="card-label">Tersedia</span><span class="card-value" th:text="${jumlahTersedia}">12</span></div>
+        <div class="card"><span class="card-label">Disewa</span><span class="card-value" th:text="${jumlahDisewa}">5</span></div>
+        <div class="card"><span class="card-label">Perawatan</span><span class="card-value" th:text="${jumlahPerawatan}">1</span></div>
+    </div>
+    <table class="table">
+        <thead>
+            <tr>
+                <th>Plat</th>
+                <th>Merk &amp; Model</th>
+                <th>Jenis</th>
+                <th>Cabang</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="m : ${daftarMobil}">
+                <td th:text="${m.platNomor}">B 1234 AB</td>
+                <td th:text="${m.merk + ' ' + m.model}">Toyota Avanza</td>
+                <td th:text="${m.jenisMobil.namaJenis + ' (' + m.jenisMobil.kapasitas + ')'}">MPV (7)</td>
+                <td th:text="${m.cabang.namaCabang}">Cabang Pusat</td>
+                <td><span th:class="'badge badge-' + ${#strings.toLowerCase(m.status)}" th:text="${m.status}">TERSEDIA</span></td>
+            </tr>
+            <tr th:if="${#lists.isEmpty(daftarMobil)}">
+                <td colspan="5">Tidak ada mobil yang sesuai.</td>
+            </tr>
+        </tbody>
+    </table>
+</section>
+</body>
+</html>

@@ -90,3 +90,35 @@ h1 { margin: 0; font-size: 24px; }
 }
 .error { margin: 4px 0; color: #b91c1c; }
 .btn-block { width: 100%; margin-top: 8px; }
+
+.filter { display: flex; gap: 12px; margin-bottom: 20px; }
+.filter input, .filter select {
+    padding: 10px 12px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--white);
+    font-size: 14px;
+}
+.filter input { width: 280px; }
+.cards { display: flex; gap: 16px; margin-bottom: 20px; }
+.card {
+    display: flex; flex-direction: column;
+    width: 200px;
+    padding: 16px;
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+}
+.card-label { font-size: 12px; color: var(--muted); }
+.card-value { font-size: 24px; font-weight: 700; }
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--active);
+    font-size: 12px;
+    font-weight: 700;
+}
+.badge-tersedia { background: #d1fae5; }
+.badge-disewa { background: #e5e7eb; }
+.badge-perawatan { background: #fde68a; }
