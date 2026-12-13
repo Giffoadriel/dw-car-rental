@@ -1,3 +1,0 @@
-spring.datasource.url=jdbc:postgresql://localhost:5432/dw_car_rental
-spring.datasource.username=postgres
-spring.datasource.password=GANTI_DENGAN_PASSWORD_POSTGRES
