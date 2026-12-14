@@ -9,7 +9,7 @@
 <body>
 <header class="navbar">
     <div class="brand">DW Car Rental</div>
-    <div class="navbar-user">
+    <div class="navbar-user" th:if="${sesi != null}">
         <span th:text="${sesi.nama + ' (' + sesi.role + ')'}">Admin Pusat (ADMIN)</span>
         <form th:action="@{/logout}" method="post">
             <button class="btn btn-secondary" type="submit">Keluar</button>
@@ -22,10 +22,12 @@
             <a th:href="@{/mobil}" class="menu-item" th:classappend="${active == 'mobil'} ? 'active'">Mobil</a>
             <a th:href="@{/cabang}" class="menu-item" th:classappend="${active == 'cabang'} ? 'active'">Cabang</a>
             <hr>
-            <span class="menu-label">Sprint 2</span>
             <span class="menu-item disabled">Member</span>
             <span class="menu-item disabled">Transaksi</span>
-            <a th:if="${sesi.admin}" th:href="@{/pegawai}" class="menu-item" th:classappend="${active == 'pegawai'} ? 'active'">Pegawai</a>
+            <a th:if="${sesi != null and sesi.admin}"
+               th:href="@{/pegawai}"
+               class="menu-item"
+               th:classappend="${active == 'pegawai'} ? 'active'">Pegawai</a>
         </nav>
     </aside>
     <main class="content">
