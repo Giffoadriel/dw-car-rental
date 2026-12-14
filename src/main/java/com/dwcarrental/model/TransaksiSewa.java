@@ -1,5 +1,8 @@
 package com.dwcarrental.model;
 
+import java.math.BigDecimal;
+import java.time.LocalDateTime;
+
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -9,8 +12,6 @@ import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
-import java.math.BigDecimal;
-import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "transaksi_sewa")
@@ -50,6 +51,9 @@ public class TransaksiSewa {
 
     @Column(name = "metode_pembayaran", length = 20)
     private String metodePembayaran;
+
+    @Column(name = "nama_member_snapshot", length = 100)
+    private String namaMemberSnapshot;
 
     @Column(name = "status_pembayaran", length = 20, nullable = false)
     private String statusPembayaran = "BELUM_BAYAR";
@@ -132,6 +136,10 @@ public class TransaksiSewa {
         return metodePembayaran;
     }
 
+    public void setMetodePembayaran(String metodePembayaran) {
+        this.metodePembayaran = metodePembayaran;
+    }
+
     public void setStatusPembayaran(String statusPembayaran) {
         this.statusPembayaran = statusPembayaran;
     }
@@ -146,5 +154,13 @@ public class TransaksiSewa {
 
     public void setStatus(String status) {
         this.status = status;
+    }
+
+    public String getNamaMemberSnapshot() {
+        return namaMemberSnapshot;
+    }
+
+    public void setNamaMemberSnapshot(String namaMemberSnapshot) {
+        this.namaMemberSnapshot = namaMemberSnapshot;
     }
 }
