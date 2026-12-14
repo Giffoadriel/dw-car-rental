@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"> <!-- Mengaktifkan namespace Thymeleaf -->
+<head>
+    <meta charset="UTF-8" /> <!-- Mengatur encoding karakter UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Menyesuaikan lebar viewport di berbagai layar -->
+    <title>Login Admin - DW Car Rental</title> <!-- Judul tab browser untuk halaman login admin -->
+    <link rel="stylesheet" th:href="@{/css/style-login.css}" /> <!-- Memuat stylesheet khusus halaman login -->
+</head>
+<body>
+    <div class="login-page login-page--admin"> <!-- Wrapper halaman penuh dengan tema aksen khusus Admin -->
+        <div class="login-card"> <!-- Kartu utama form login admin -->
+            <span class="login-role-badge">Portal Admin</span> <!-- Badge penanda peran Admin -->
+            <h1>Login Admin</h1> <!-- Judul utama halaman login admin -->
+            <p class="muted">Masuk untuk mengelola data pegawai, hak akses, dan operasional sistem.</p> <!-- Keterangan singkat peran admin -->
+
+            <div th:if="${errorMessage}" class="error" th:text="${errorMessage}"></div> <!-- Menampilkan pesan error jika kredensial salah atau role tidak cocok -->
+
+            <form th:action="@{/login/admin}" method="post"> <!-- Mengirim form login ke endpoint POST /login/admin -->
+                <div class="form-group"> <!-- Grup field username -->
+                    <label for="username">Username</label> <!-- Label input username -->
+                    <input id="username"
+                           type="text"
+                           name="username"
+                           th:value="${username}"
+                           placeholder="Masukkan username admin"
+                           autocomplete="username"
+                           required /> <!-- Input username dengan nilai dipertahankan saat login gagal -->
+                </div>
+
+                <div class="form-group"> <!-- Grup field password -->
+                    <label for="password">Password</label> <!-- Label input password -->
+                    <input id="password"
+                           type="password"
+                           name="password"
+                           placeholder="Masukkan password"
+                           autocomplete="current-password"
+                           required /> <!-- Input password -->
+                </div>
+
+                <button type="submit" class="btn btn--role btn-block">Masuk sebagai Admin</button> <!-- Tombol submit dengan warna aksen peran Admin -->
+            </form>
+
+            <div class="login-footer"> <!-- Bagian bawah kartu untuk navigasi antar portal -->
+                <span class="muted">Bukan admin?</span> <!-- Keterangan pengalih peran -->
+                <a th:href="@{/login/petugas}" class="login-switch-link">Beralih ke Login Petugas</a> <!-- Tautan ke halaman login petugas -->
+            </div>
+        </div>
+    </div>
+</body>
+</html>

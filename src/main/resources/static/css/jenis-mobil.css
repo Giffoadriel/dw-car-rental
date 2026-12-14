@@ -1,0 +1,134 @@
+/* Menyamakan area section dan card Kelola Mobil agar lebih ringkas dan proporsional */
+.content > section {
+    max-width: 100%;
+}
+
+.content .card {
+    display: block;
+    width: 100%;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 14px;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+}
+
+.content .card:last-child {
+    margin-bottom: 0;
+}
+
+.content .card h2 {
+    margin: 0 0 12px 0;
+    font-size: 16px;
+    font-weight: 700;
+    color: #111827;
+}
+
+/* Grid form: 4 kolom input/select + 1 kolom tombol aksi agar selalu sejajar bawah */
+.content .form-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(140px, 1fr)) auto;
+    gap: 12px 14px;
+    align-items: end;
+}
+
+.content .form-group {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    gap: 5px;
+    min-width: 0;
+}
+
+.content .form-group label {
+    font-size: 12.5px;
+    font-weight: 600;
+    color: #374151;
+    line-height: 1.25;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.content .form-group input,
+.content .form-group select {
+    width: 100%;
+    height: 36px;
+    padding: 6px 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 7px;
+    background-color: #ffffff;
+    color: #111827;
+    font-size: 13.5px;
+}
+
+/* Tombol submit di form agar tinggi dan posisinya pas sejajar input */
+.content .form-grid .actions .btn {
+    height: 36px;
+    padding: 0 14px;
+    font-size: 13.5px;
+}
+
+/* Tabel Kelola Mobil: padding lebih ringkas agar 8 kolom muat nyaman tanpa mepet */
+.content .table-responsive {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.content .card .table {
+    width: 100%;
+    min-width: 100%;
+    border-collapse: collapse;
+}
+
+.content .card .table thead th {
+    background-color: #f8fafc;
+    color: #111827;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 10px 10px;
+    text-align: left;
+    border-bottom: 1px solid #e5e7eb;
+    white-space: nowrap;
+}
+
+.content .card .table tbody td {
+    padding: 9px 10px;
+    font-size: 13.5px;
+    color: #1f2937;
+    border-bottom: 1px solid #f1f5f9;
+    vertical-align: middle;
+}
+
+.content .card .table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+/* Tombol Edit & Hapus di tabel agar compact dan sejajar */
+.content .actions {
+    display: inline-flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: nowrap;
+}
+
+.content .actions .btn {
+    height: 30px;
+    padding: 0 10px;
+    font-size: 12.5px;
+    border-radius: 6px;
+}
+
+@media (max-width: 1100px) {
+    .content .form-grid {
+        grid-template-columns: repeat(2, minmax(160px, 1fr));
+    }
+}
+
+@media (max-width: 640px) {
+    .content .form-grid {
+        grid-template-columns: 1fr;
+    }
+}

@@ -1,0 +1,214 @@
+:root {
+    --bg: #f3f4f6; /* Warna latar belakang abu-abu terang */
+    --white: #ffffff; /* Warna permukaan kartu dan input */
+    --border: #d1d5db; /* Warna garis tepi standar */
+    --text: #111827; /* Warna teks utama */
+    --muted: #6b7280; /* Warna teks deskripsi dan label sekunder */
+    --dark: #374151; /* Warna label form */
+    --active: #e5e7eb; /* Warna netral cadangan */
+
+    --role-accent: #2563eb; /* Warna biru sedikit terang untuk aksen utama Admin & Petugas */
+    --role-accent-hover: #1d4ed8; /* Warna biru sedikit lebih pekat saat hover */
+    --role-soft: #dbeafe; /* Warna latar biru muda lembut untuk badge peran */
+    --role-text: #1d4ed8; /* Warna teks biru pada badge dan tautan peralihan */
+    --role-ring: rgba(37, 99, 235, 0.18); /* Efek ring fokus biru lembut pada input & tombol */
+}
+
+* {
+    box-sizing: border-box; /* Menjaga perhitungan lebar/tinggi termasuk padding dan border */
+}
+
+body {
+    margin: 0; /* Menghilangkan margin bawaan browser */
+    font-family: Inter, "Segoe UI", Arial, sans-serif; /* Menetapkan font sans-serif yang diminta */
+    font-size: 14px; /* Ukuran teks dasar halaman */
+    color: var(--text); /* Warna teks utama */
+    background: var(--bg); /* Warna latar belakang dasar */
+}
+
+button,
+input,
+a {
+    font-family: inherit; /* Memastikan tombol, input, dan tautan memakai font yang sama */
+}
+
+/* Wrapper halaman penuh dengan nuansa biru terang yang lembut */
+.login-page,
+.login-page--admin,
+.login-page--petugas {
+    display: flex; /* Menengahkan kartu login secara horizontal dan vertikal */
+    align-items: center; /* Menengahkan vertikal */
+    justify-content: center; /* Menengahkan horizontal */
+    min-height: 100vh; /* Tinggi minimal satu layar penuh */
+    padding: 24px 16px; /* Ruang aman di tepi layar kecil */
+    background:
+        radial-gradient(circle at top left, rgba(37, 99, 235, 0.10), transparent 45%),
+        radial-gradient(circle at bottom right, rgba(59, 130, 246, 0.08), transparent 45%),
+        var(--bg);
+}
+
+/* Kartu utama form login */
+.login-card {
+    position: relative; /* Acuan posisi elemen di dalam kartu */
+    width: 100%; /* Lebar penuh sampai batas max-width */
+    max-width: 420px; /* Lebar maksimal kartu agar proporsional */
+    padding: 32px; /* Ruang dalam kartu */
+    background: var(--white); /* Latar putih bersih */
+    border: 1px solid var(--border); /* Garis tepi halus */
+    border-top: 4px solid var(--role-accent); /* Garis aksen biru di bagian atas kartu */
+    border-radius: 12px; /* Sudut membulat */
+    box-shadow:
+        0 10px 25px -5px rgba(17, 24, 39, 0.06),
+        0 4px 10px -6px rgba(17, 24, 39, 0.04); /* Bayangan lembut */
+}
+
+/* Badge penanda peran di bagian atas judul */
+.login-role-badge {
+    display: inline-flex; /* Menata teks badge secara rapi */
+    align-items: center; /* Menengahkan teks vertikal */
+    padding: 5px 12px; /* Ruang dalam badge */
+    margin-bottom: 12px; /* Jarak ke judul h1 */
+    border-radius: 999px; /* Bentuk kapsul */
+    background: var(--role-soft); /* Latar biru muda */
+    color: var(--role-text); /* Teks biru */
+    font-size: 12px; /* Ukuran teks badge */
+    font-weight: 700; /* Ketebalan teks badge */
+    letter-spacing: 0.03em; /* Spasi antar huruf kecil */
+    text-transform: uppercase; /* Huruf kapital semua */
+}
+
+.login-card h1 {
+    margin: 0 0 6px; /* Jarak bawah judul ke deskripsi */
+    font-size: 24px; /* Ukuran judul halaman login */
+    font-weight: 700; /* Ketebalan judul */
+    line-height: 1.25; /* Tinggi baris judul */
+    color: var(--text); /* Warna teks judul */
+}
+
+.muted {
+    margin: 0; /* Menghilangkan margin bawaan paragraf/span */
+    color: var(--muted); /* Warna teks abu-abu lembut */
+    line-height: 1.5; /* Kenyamanan baca deskripsi */
+}
+
+.login-card form {
+    display: flex; /* Menyusun field secara vertikal */
+    flex-direction: column; /* Arah kolom ke bawah */
+    gap: 14px; /* Jarak antar grup input */
+    margin-top: 22px; /* Jarak form dari deskripsi */
+}
+
+.form-group {
+    display: flex; /* Menyusun label dan input vertikal */
+    flex-direction: column; /* Label di atas input */
+    gap: 6px; /* Jarak label ke input */
+}
+
+.form-group label {
+    font-size: 13px; /* Ukuran label input */
+    font-weight: 600; /* Ketebalan label */
+    color: var(--dark); /* Warna label */
+}
+
+.login-card input {
+    width: 100%; /* Lebar penuh sesuai kolom form */
+    padding: 11px 13px; /* Ruang dalam input */
+    border: 1px solid var(--border); /* Border standar input */
+    border-radius: 8px; /* Sudut input membulat */
+    background: var(--white); /* Latar putih input */
+    color: var(--text); /* Warna teks input */
+    font-size: 14px; /* Ukuran teks input */
+    transition: border-color 0.15s ease, box-shadow 0.15s ease; /* Animasi halus saat fokus */
+}
+
+.login-card input::placeholder {
+    color: #9ca3af; /* Warna placeholder */
+}
+
+.login-card input:focus {
+    outline: none; /* Menghilangkan outline default browser */
+    border-color: var(--role-accent); /* Mengubah border menjadi biru saat aktif */
+    box-shadow: 0 0 0 3px var(--role-ring); /* Memberi efek ring biru halus */
+}
+
+/* Kotak pesan error saat login gagal atau role tidak sesuai */
+.error {
+    margin: 14px 0 0; /* Jarak pesan error */
+    padding: 10px 12px; /* Ruang dalam kotak error */
+    border: 1px solid #fecaca; /* Garis tepi merah muda */
+    border-left: 4px solid #b91c1c; /* Aksen garis kiri merah tegas */
+    border-radius: 8px; /* Sudut membulat */
+    background: #fef2f2; /* Latar merah sangat muda */
+    color: #991b1b; /* Warna teks error */
+    font-size: 13px; /* Ukuran teks error */
+    line-height: 1.45; /* Tinggi baris pesan error */
+}
+
+/* Tombol submit biru yang sedikit terang */
+.btn,
+.btn--role {
+    display: inline-flex; /* Menengahkan teks tombol */
+    align-items: center; /* Menengahkan vertikal */
+    justify-content: center; /* Menengahkan horizontal */
+    padding: 11px 16px; /* Ruang dalam tombol */
+    border: 1px solid var(--role-accent); /* Border biru seragam */
+    border-radius: 8px; /* Sudut tombol membulat */
+    background: var(--role-accent); /* Warna biru sedikit terang */
+    color: var(--white); /* Teks putih agar kontras jelas */
+    font-size: 14px; /* Ukuran teks tombol */
+    font-weight: 600; /* Ketebalan teks tombol */
+    text-decoration: none; /* Menghilangkan garis bawah jika dipakai pada <a> */
+    cursor: pointer; /* Kursor tangan saat diarahkan */
+    transition: background-color 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease, transform 0.1s ease; /* Transisi halus */
+}
+
+.btn:hover,
+.btn--role:hover {
+    background: var(--role-accent-hover); /* Biru sedikit lebih pekat saat hover */
+    border-color: var(--role-accent-hover); /* Border ikut menyesuaikan */
+    box-shadow: 0 4px 12px var(--role-ring); /* Bayangan biru lembut saat hover */
+}
+
+.btn:active,
+.btn--role:active {
+    transform: translateY(1px); /* Efek tekan ke bawah saat diklik */
+}
+
+.btn-block {
+    width: 100%; /* Tombol memenuhi lebar kartu */
+    margin-top: 4px; /* Sedikit jarak atas tombol */
+}
+
+/* Footer kartu untuk berpindah antara Login Admin dan Login Petugas */
+.login-footer {
+    margin-top: 20px; /* Jarak dari tombol submit */
+    padding-top: 16px; /* Jarak dari garis pemisah */
+    border-top: 1px solid #e5e7eb; /* Garis pemisah tipis di atas footer */
+    display: flex; /* Menyusun teks dan tautan dalam satu baris */
+    justify-content: space-between; /* Memisahkan kiri dan kanan */
+    align-items: center; /* Menyejajarkan vertikal */
+    gap: 12px; /* Jarak minimal antar elemen */
+    font-size: 13px; /* Ukuran teks footer */
+}
+
+.login-switch-link {
+    color: var(--role-text); /* Warna biru senada dengan tema */
+    font-weight: 600; /* Teks tautan lebih tegas */
+    text-decoration: none; /* Tanpa garis bawah default */
+}
+
+.login-switch-link:hover {
+    text-decoration: underline; /* Garis bawah muncul saat di-hover */
+}
+
+@media (max-width: 480px) {
+    .login-card {
+        padding: 24px 20px; /* Padding lebih ringkas di layar sempit */
+        border-radius: 10px; /* Radius kartu di layar sempit */
+    }
+
+    .login-footer {
+        flex-direction: column; /* Menumpuk vertikal di layar sangat sempit */
+        align-items: flex-start; /* Rata kiri saat menumpuk */
+    }
+}

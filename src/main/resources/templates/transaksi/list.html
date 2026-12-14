@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section}, 'transaksi')}">
+<head>
+    <meta charset="UTF-8" /> <!-- Mengatur encoding karakter UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Menyesuaikan lebar layar -->
+    <title>Daftar Transaksi - DW Car Rental</title> <!-- Judul halaman daftar transaksi -->
+</head>
+<body>
+    <section> <!-- Konten utama yang disisipkan ke base.html -->
+        <div class="page-header"> <!-- Header halaman dan tombol tambah transaksi -->
+            <h1>Daftar Transaksi Sewa</h1> <!-- Judul halaman -->
+            <a th:href="@{/transaksi/tambah}" class="btn">+ Tambah Transaksi</a> <!-- Tautan ke halaman tambah transaksi -->
+        </div>
+
+        <div th:if="${pesanSukses}" class="alert-success" th:text="${pesanSukses}"></div> <!-- Pesan sukses setelah simpan/kembali -->
+        <div th:if="${error}" class="error" th:text="${error}"></div> <!-- Pesan error jika proses gagal -->
+
+        <table class="table"> <!-- Tabel daftar transaksi sewa -->
+            <thead>
+                <tr>
+                    <th>ID</th> <!-- Kolom ID transaksi -->
+                    <th>Member</th> <!-- Kolom nama member -->
+                    <th>Mobil</th> <!-- Kolom plat dan jenis mobil -->
+                    <th>Pinjam</th> <!-- Kolom waktu pinjam -->
+                    <th>Rencana Kembali</th> <!-- Kolom waktu rencana kembali -->
+                    <th>Total Sewa</th> <!-- Kolom total biaya sewa -->
+                    <th>Denda</th> <!-- Kolom denda keterlambatan -->
+                    <th>Status</th> <!-- Kolom status transaksi -->
+                    <th>Aksi</th> <!-- Kolom aksi pengembalian -->
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:if="${#lists.isEmpty(daftarTransaksi)}"> <!-- Ditampilkan bila data transaksi kosong -->
+                    <td colspan="9" class="muted">Belum ada transaksi tercatat.</td>
+                </tr>
+                <tr th:each="trx : ${daftarTransaksi}"> <!-- Iterasi setiap transaksi -->
+                    <td th:text="${trx.idTransaksi}">1</td> <!-- ID transaksi -->
+                    <td th:text="${trx.member != null ? trx.member.nama : (trx.namaMemberSnapshot != null ? trx.namaMemberSnapshot + ' (Dihapus)' : 'Member Dihapus')}">
+                        Budi
+                    </td> <!-- Menampilkan nama member aktif atau snapshot bila member sudah dihapus -->
+                    <td th:text="${trx.mobil.platNomor + ' - ' + trx.mobil.jenisMobil.namaJenis}">B 1234 ABC - MPV</td> <!-- Plat dan jenis mobil -->
+                    <td th:text="${#temporals.format(trx.tglPinjam, 'dd-MM-yyyy HH:mm')}">14-12-2026 09:00</td> <!-- Waktu pinjam -->
+                    <td th:text="${#temporals.format(trx.tglRencanaKembali, 'dd-MM-yyyy HH:mm')}">15-12-2026 09:00</td> <!-- Waktu rencana kembali -->
+                    <td th:text="${trx.totalSewa}">250000.00</td> <!-- Total sewa -->
+                    <td th:text="${trx.denda}">0.00</td> <!-- Denda -->
+                    <td>
+                        <span class="badge" th:text="${trx.status}">BERJALAN</span> <!-- Badge status -->
+                    </td>
+                    <td>
+                        <form th:if="${trx.status == 'BERJALAN'}"
+                              th:action="@{/transaksi/{id}/kembali(id=${trx.idTransaksi})}"
+                              method="post"
+                              class="aksi-kembali-form"> <!-- Form pengembalian -->
+                            <input type="datetime-local" name="tglKembaliAktual" /> <!-- Waktu kembali aktual opsional -->
+                            <select name="metodePembayaran"> <!-- Pilihan metode pembayaran -->
+                                <option value="">-- Metode Bayar --</option>
+                                <option value="CASH">CASH</option>
+                                <option value="TRANSFER">TRANSFER</option>
+                            </select>
+                            <button type="submit" class="btn">Kembalikan</button> <!-- Tombol submit pengembalian -->
+                        </form>
+                        <span th:if="${trx.status != 'BERJALAN'}" class="muted">Selesai</span> <!-- Status bila sudah selesai -->
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+</body>
+</html>

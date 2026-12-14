@@ -9,24 +9,123 @@
     <div class="page-header">
         <h1>Daftar Pegawai</h1>
     </div>
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Nama</th>
-                <th>Username</th>
-                <th>Peran</th>
-                <th>Cabang</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr th:each="p : ${daftarPegawai}">
-                <td th:text="${p.nama}">Admin Pusat</td>
-                <td th:text="${p.username}">admin</td>
-                <td th:text="${p.role}">ADMIN</td>
-                <td th:text="${p.cabang.namaCabang}">Cabang Pusat</td>
-            </tr>
-        </tbody>
-    </table>
+
+    <div th:if="${pesanSukses != null}" class="alert alert-success" th:text="${pesanSukses}"></div>
+    <div th:if="${pesanError != null}" class="alert alert-error" th:text="${pesanError}"></div>
+
+    <!-- Form Tambah / Edit Pegawai: hanya tampil untuk ADMIN -->
+    <div class="card" th:if="${isAdmin}">
+        <h2 th:text="${modeEdit} ? 'Edit Data Pegawai' : 'Tambah Pegawai Baru'">Tambah Pegawai Baru</h2>
+
+        <form th:action="${modeEdit} ? @{/pegawai/{id}/update(id=${formPegawai.idPegawai})} : @{/pegawai/simpan}"
+              method="post">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="nama">Nama</label>
+                    <input type="text"
+                           id="nama"
+                           name="nama"
+                           maxlength="100"
+                           placeholder="Contoh: Budi Santoso"
+                           th:value="${formPegawai.nama}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="username">Username</label>
+                    <input type="text"
+                           id="username"
+                           name="username"
+                           maxlength="50"
+                           placeholder="Contoh: budi_petugas"
+                           th:value="${formPegawai.username}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="password" th:text="${modeEdit} ? 'Password Baru (Opsional)' : 'Password'">Password</label>
+                    <input type="password"
+                           id="password"
+                           name="password"
+                           placeholder="Masukkan password"
+                           th:attr="required=${!modeEdit}">
+                </div>
+
+                <div class="form-group">
+                    <label for="role">Peran</label>
+                    <select id="role" name="role" required>
+                        <option value="">-- Pilih Peran --</option>
+                        <option value="ADMIN" th:selected="${formPegawai.role == 'ADMIN'}">ADMIN</option>
+                        <option value="PETUGAS" th:selected="${formPegawai.role == 'PETUGAS' or formPegawai.role == null}">PETUGAS</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="idCabang">Penempatan Cabang</label>
+                    <select id="idCabang" name="idCabang" required>
+                        <option value="">-- Pilih Cabang --</option>
+                        <option th:each="c : ${daftarCabang}"
+                                th:value="${c.idCabang}"
+                                th:text="${c.namaCabang}"
+                                th:selected="${formPegawai.cabang != null and formPegawai.cabang.idCabang == c.idCabang}">
+                            Cabang Pusat
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <div class="actions">
+                        <button type="submit"
+                                class="btn"
+                                th:text="${modeEdit} ? 'Simpan Perubahan' : 'Simpan Pegawai'">Simpan Pegawai</button>
+                        <a th:if="${modeEdit}" th:href="@{/pegawai}" class="btn btn-secondary">Batal</a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Tabel Daftar Pegawai -->
+    <div class="card" th:if="${isAdmin}">
+        <h2>Daftar Pegawai</h2>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama</th>
+                    <th>Username</th>
+                    <th>Peran</th>
+                    <th>Penempatan Cabang</th>
+                    <th>Aksi</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(daftarPegawai)}">
+                    <td colspan="6">Belum ada data pegawai.</td>
+                </tr>
+                <tr th:each="p, iterStat : ${daftarPegawai}">
+                    <td th:text="${iterStat.count}">1</td>
+                    <td th:text="${p.nama}">Admin Pusat</td>
+                    <td th:text="${p.username}">admin</td>
+                    <td th:text="${p.role}">ADMIN</td>
+                    <td th:text="${p.cabang != null ? p.cabang.namaCabang : '-'}">Cabang Pusat</td>
+                    <td>
+                        <div class="actions">
+                            <a th:href="@{/pegawai(editId=${p.idPegawai})}" class="btn btn-secondary">Edit</a>
+                            <form th:action="@{/pegawai/{id}/hapus(id=${p.idPegawai})}"
+                                  method="post"
+                                  class="inline-form"
+                                  onsubmit="return confirm('Yakin ingin menghapus data pegawai ini?');">
+                                <button type="submit" class="btn btn-danger">Hapus</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 </section>
 </body>
 </html>

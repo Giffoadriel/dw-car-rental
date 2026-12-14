@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section}, 'jenis-mobil')}">
+<head>
+    <title>Kelola Mobil - DW Car Rental</title>
+</head>
+<body>
+<section>
+    <link rel="stylesheet" th:href="@{/css/jenis-mobil.css}">
+
+    <div class="page-header">
+        <h1>Kelola Mobil</h1>
+    </div>
+
+    <div th:if="${pesanSukses != null}" class="alert alert-success" th:text="${pesanSukses}"></div>
+    <div th:if="${pesanError != null}" class="alert alert-error" th:text="${pesanError}"></div>
+
+    <!-- BAGIAN 1: PENGELOLAAN JENIS MOBIL -->
+    <div class="card">
+        <h2 th:text="${modeEdit} ? 'Edit Jenis Mobil' : 'Tambah Jenis Mobil Baru'">Tambah Jenis Mobil Baru</h2>
+
+        <form th:action="${modeEdit} ? @{/jenis-mobil/{id}/update(id=${formJenis.idJenis})} : @{/jenis-mobil/simpan}"
+              method="post">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="namaJenis">Nama Jenis</label>
+                    <input type="text"
+                           id="namaJenis"
+                           name="namaJenis"
+                           maxlength="50"
+                           placeholder="Contoh: MPV, SUV, City Car"
+                           th:value="${formJenis.namaJenis}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="kapasitas">Kapasitas (Penumpang)</label>
+                    <input type="number"
+                           id="kapasitas"
+                           name="kapasitas"
+                           min="1"
+                           step="1"
+                           placeholder="Contoh: 7"
+                           th:value="${formJenis.kapasitas}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="tarifSewaPerHari">Tarif Sewa / Hari (Rp)</label>
+                    <input type="number"
+                           id="tarifSewaPerHari"
+                           name="tarifSewaPerHari"
+                           min="0"
+                           step="0.01"
+                           placeholder="Contoh: 350000.00"
+                           th:value="${formJenis.tarifSewaPerHari}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="tarifDendaPerHari">Tarif Denda / Hari (Rp)</label>
+                    <input type="number"
+                           id="tarifDendaPerHari"
+                           name="tarifDendaPerHari"
+                           min="0"
+                           step="0.01"
+                           placeholder="Contoh: 100000.00"
+                           th:value="${formJenis.tarifDendaPerHari}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <div class="actions">
+                        <button type="submit"
+                                class="btn"
+                                th:text="${modeEdit} ? 'Simpan Perubahan' : 'Simpan Jenis'">Simpan Jenis</button>
+                        <a th:if="${modeEdit}" th:href="@{/jenis-mobil}" class="btn btn-secondary">Batal</a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Daftar Jenis Mobil</h2>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama Jenis</th>
+                    <th>Kapasitas</th>
+                    <th>Tarif Sewa / Hari</th>
+                    <th>Tarif Denda / Hari</th>
+                    <th>Aksi</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(daftarJenisMobil)}">
+                    <td colspan="6">Belum ada data jenis mobil.</td>
+                </tr>
+                <tr th:each="jenis, iterStat : ${daftarJenisMobil}">
+                    <td th:text="${iterStat.count}">1</td>
+                    <td th:text="${jenis.namaJenis}">MPV</td>
+                    <td th:text="${jenis.kapasitas + ' Orang'}">7 Orang</td>
+                    <td th:text="${'Rp ' + #numbers.formatDecimal(jenis.tarifSewaPerHari, 1, 'POINT', 2, 'COMMA')}">Rp 350.000,00</td>
+                    <td th:text="${'Rp ' + #numbers.formatDecimal(jenis.tarifDendaPerHari, 1, 'POINT', 2, 'COMMA')}">Rp 100.000,00</td>
+                    <td>
+                        <div class="actions">
+                            <a th:href="@{/jenis-mobil(editId=${jenis.idJenis})}" class="btn btn-secondary">Edit</a>
+                            <form th:action="@{/jenis-mobil/{id}/hapus(id=${jenis.idJenis})}"
+                                  method="post"
+                                  class="inline-form"
+                                  onsubmit="return confirm('Yakin ingin menghapus jenis mobil ini?');">
+                                <button type="submit" class="btn btn-danger">Hapus</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- BAGIAN 2: PENGELOLAAN UNIT MOBIL (MERK, MODEL, PLAT NOMOR, JENIS, CABANG) -->
+    <div id="unit-mobil" class="card">
+        <h2 th:text="${modeEditMobil} ? 'Edit Unit Mobil' : 'Tambah Unit Mobil ke Cabang'">Tambah Unit Mobil ke Cabang</h2>
+
+        <form th:action="${modeEditMobil} ? @{/jenis-mobil/unit/{id}/update(id=${formMobil.idMobil})} : @{/jenis-mobil/unit/simpan}"
+              method="post">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="platNomor">Plat Nomor</label>
+                    <input type="text"
+                           id="platNomor"
+                           name="platNomor"
+                           maxlength="15"
+                           placeholder="Contoh: B 1234 AB"
+                           th:value="${formMobil.platNomor}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="merk">Merk</label>
+                    <input type="text"
+                           id="merk"
+                           name="merk"
+                           maxlength="50"
+                           placeholder="Contoh: Toyota"
+                           th:value="${formMobil.merk}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="model">Model</label>
+                    <input type="text"
+                           id="model"
+                           name="model"
+                           maxlength="50"
+                           placeholder="Contoh: Avanza"
+                           th:value="${formMobil.model}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="idJenis">Jenis Mobil</label>
+                    <select id="idJenis" name="idJenis" required>
+                        <option value="">-- Pilih Jenis Mobil --</option>
+                        <option th:each="j : ${daftarJenisMobil}"
+                                th:value="${j.idJenis}"
+                                th:text="${j.namaJenis + ' (' + j.kapasitas + ' Kursi)'}"
+                                th:selected="${formMobil.jenisMobil != null and formMobil.jenisMobil.idJenis == j.idJenis}">
+                            MPV (7 Kursi)
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="idCabang">Cabang Penempatan</label>
+                    <select id="idCabang" name="idCabang" required>
+                        <option value="">-- Pilih Cabang --</option>
+                        <option th:each="c : ${daftarCabang}"
+                                th:value="${c.idCabang}"
+                                th:text="${c.namaCabang}"
+                                th:selected="${formMobil.cabang != null and formMobil.cabang.idCabang == c.idCabang}">
+                            Cabang Pusat
+                        </option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label for="tahun">Tahun (Opsional)</label>
+                    <input type="number"
+                           id="tahun"
+                           name="tahun"
+                           min="1980"
+                           max="2030"
+                           placeholder="Contoh: 2023"
+                           th:value="${formMobil.tahun}">
+                </div>
+
+                <div class="form-group">
+                    <label for="status">Status</label>
+                    <select id="status" name="status">
+                        <option value="TERSEDIA" th:selected="${formMobil.status == null or formMobil.status == 'TERSEDIA'}">TERSEDIA</option>
+                        <option value="DISEWA" th:selected="${formMobil.status == 'DISEWA'}">DISEWA</option>
+                        <option value="PERAWATAN" th:selected="${formMobil.status == 'PERAWATAN'}">PERAWATAN</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <div class="actions">
+                        <button type="submit"
+                                class="btn"
+                                th:text="${modeEditMobil} ? 'Simpan Perubahan Unit' : 'Simpan Unit Mobil'">Simpan Unit Mobil</button>
+                        <a th:if="${modeEditMobil}" th:href="@{/jenis-mobil#unit-mobil}" class="btn btn-secondary">Batal</a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Daftar Unit Mobil per Cabang</h2>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Plat Nomor</th>
+                    <th>Merk & Model</th>
+                    <th>Jenis Mobil</th>
+                    <th>Cabang</th>
+                    <th>Tahun</th>
+                    <th>Status</th>
+                    <th>Aksi</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(daftarMobil)}">
+                    <td colspan="8">Belum ada data unit mobil.</td>
+                </tr>
+                <tr th:each="m, iterStat : ${daftarMobil}">
+                    <td th:text="${iterStat.count}">1</td>
+                    <td th:text="${m.platNomor}">B 1234 AB</td>
+                    <td th:text="${m.merk + ' ' + m.model}">Toyota Avanza</td>
+                    <td th:text="${m.jenisMobil.namaJenis + ' (' + m.jenisMobil.kapasitas + ' Kursi)'}">MPV (7 Kursi)</td>
+                    <td th:text="${m.cabang.namaCabang}">Cabang Pusat</td>
+                    <td th:text="${m.tahun != null ? m.tahun : '-'}">2023</td>
+                    <td><span th:class="'badge badge-' + ${#strings.toLowerCase(m.status)}" th:text="${m.status}">TERSEDIA</span></td>
+                    <td>
+                        <div class="actions">
+                            <a th:href="@{/jenis-mobil(editMobilId=${m.idMobil})} + '#unit-mobil'" class="btn btn-secondary">Edit</a>
+                            <form th:action="@{/jenis-mobil/unit/{id}/hapus(id=${m.idMobil})}"
+                                  method="post"
+                                  class="inline-form"
+                                  onsubmit="return confirm('Yakin ingin menghapus unit mobil ini?');">
+                                <button type="submit" class="btn btn-danger">Hapus</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</body>
+</html>

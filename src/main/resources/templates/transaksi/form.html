@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section}, 'transaksi')}">
+<head>
+    <meta charset="UTF-8" /> <!-- Mengatur encoding karakter UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Menyesuaikan lebar layar -->
+    <title>Tambah Transaksi - DW Car Rental</title> <!-- Judul halaman form tambah transaksi -->
+</head>
+<body>
+    <section> <!-- Konten utama yang disisipkan ke base.html -->
+        <div class="page-header"> <!-- Header form transaksi -->
+            <h1>Tambah Transaksi Peminjaman</h1> <!-- Judul form -->
+            <a th:href="@{/transaksi}" class="btn btn-secondary">Kembali ke Daftar</a> <!-- Kembali ke daftar transaksi -->
+        </div>
+
+        <div th:if="${error}" class="error" th:text="${error}"></div> <!-- Menampilkan pesan error validasi -->
+
+        <form th:action="@{/transaksi/tambah}" method="post" class="form-card"> <!-- Mengirim data peminjaman ke POST /transaksi/tambah -->
+            <div class="form-group"> <!-- Pilihan member -->
+                <label for="idMember">Member</label>
+                <select id="idMember" name="idMember" required>
+                    <option value="">-- Pilih Member --</option>
+                    <option th:each="m : ${daftarMember}"
+                            th:value="${m.idMember}"
+                            th:selected="${pilihMember != null and pilihMember == m.idMember}"
+                            th:text="${m.nama + ' (' + m.noIdentitas + ')'}">
+                        Nama Member
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group"> <!-- Pilihan mobil tersedia -->
+                <label for="idMobil">Mobil Tersedia</label>
+                <select id="idMobil" name="idMobil" required>
+                    <option value="">-- Pilih Mobil --</option>
+                    <option th:each="mob : ${daftarMobil}"
+                            th:value="${mob.idMobil}"
+                            th:selected="${pilihMobil != null and pilihMobil == mob.idMobil}"
+                            th:text="${mob.platNomor + ' - ' + mob.merk + ' (' + mob.jenisMobil.namaJenis + ')'}">
+                        Mobil
+                    </option>
+                </select>
+            </div>
+
+            <div class="form-group"> <!-- Waktu pinjam -->
+                <label for="tglPinjam">Tanggal &amp; Waktu Pinjam</label>
+                <input id="tglPinjam"
+                       type="datetime-local"
+                       name="tglPinjam"
+                       th:value="${tglPinjam != null ? #temporals.format(tglPinjam, 'yyyy-MM-dd''T''HH:mm') : ''}"
+                       required />
+            </div>
+
+            <div class="form-group"> <!-- Waktu rencana kembali -->
+                <label for="tglRencanaKembali">Tanggal &amp; Waktu Rencana Kembali</label>
+                <input id="tglRencanaKembali"
+                       type="datetime-local"
+                       name="tglRencanaKembali"
+                       th:value="${tglRencanaKembali != null ? #temporals.format(tglRencanaKembali, 'yyyy-MM-dd''T''HH:mm') : ''}"
+                       required />
+            </div>
+
+            <div class="form-actions"> <!-- Tombol simpan dan batal -->
+                <button type="submit" class="btn">Simpan Transaksi</button>
+                <a th:href="@{/transaksi}" class="btn btn-secondary">Batal</a>
+            </div>
+        </form>
+    </section>
+</body>
+</html>

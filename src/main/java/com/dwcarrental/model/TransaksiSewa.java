@@ -1,134 +1,151 @@
 package com.dwcarrental.model;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.FetchType;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.GenerationType;
-import jakarta.persistence.Id;
-import jakarta.persistence.JoinColumn;
-import jakarta.persistence.ManyToOne;
-import jakarta.persistence.Table;
-import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import jakarta.persistence.Column; // Mengimpor anotasi pemetaan kolom
+import jakarta.persistence.Entity; // Menandai class sebagai entitas JPA
+import jakarta.persistence.FetchType; // Mengatur strategi fetch relasi
+import jakarta.persistence.GeneratedValue; // Mengatur strategi auto-increment primary key
+import jakarta.persistence.GenerationType; // Mengimpor jenis strategi generasi ID
+import jakarta.persistence.Id; // Menandai primary key entitas
+import jakarta.persistence.JoinColumn; // Mengatur kolom foreign key
+import jakarta.persistence.ManyToOne; // Menandai relasi many-to-one
+import jakarta.persistence.Table; // Menentukan nama tabel di database
+import java.math.BigDecimal; // Mengimpor BigDecimal untuk nilai uang/biaya
+import java.time.LocalDateTime; // Mengimpor LocalDateTime untuk waktu sewa dan kembali
 
-@Entity
-@Table(name = "transaksi_sewa")
+@Entity // Mendaftarkan TransaksiSewa sebagai entitas JPA
+@Table(name = "transaksi_sewa") // Memetakan entitas ke tabel transaksi_sewa
 public class TransaksiSewa {
 
-    @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id_transaksi")
+    @Id // Primary key tabel transaksi_sewa
+    @GeneratedValue(strategy = GenerationType.IDENTITY) // Auto-increment oleh database
+    @Column(name = "id_transaksi") // Kolom id_transaksi
     private Integer idTransaksi;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_member", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY) // Relasi opsional agar riwayat transaksi tetap ada jika member dihapus
+    @JoinColumn(name = "id_member", nullable = true) // Mengizinkan id_member bernilai NULL saat member dihapus
     private Member member;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_mobil", nullable = false)
+    @Column(name = "nama_member_snapshot", length = 100) // Menyimpan salinan nama member saat transaksi dibuat
+    private String namaMemberSnapshot;
+
+    @ManyToOne(fetch = FetchType.LAZY) // Relasi ke entitas Mobil
+    @JoinColumn(name = "id_mobil", nullable = false) // Kolom foreign key id_mobil
     private Mobil mobil;
 
-    @ManyToOne(fetch = FetchType.LAZY)
-    @JoinColumn(name = "id_pegawai", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY) // Relasi ke entitas Pegawai yang memproses transaksi
+    @JoinColumn(name = "id_pegawai", nullable = false) // Kolom foreign key id_pegawai
     private Pegawai pegawai;
 
-    @Column(name = "tgl_pinjam", nullable = false)
+    @Column(name = "tgl_pinjam", nullable = false) // Waktu mulai peminjaman
     private LocalDateTime tglPinjam;
 
-    @Column(name = "tgl_rencana_kembali", nullable = false)
+    @Column(name = "tgl_rencana_kembali", nullable = false) // Batas waktu rencana kembali
     private LocalDateTime tglRencanaKembali;
 
-    @Column(name = "tgl_kembali_aktual")
+    @Column(name = "tgl_kembali_aktual") // Waktu pengembalian aktual (terisi saat dikembalikan)
     private LocalDateTime tglKembaliAktual;
 
-    @Column(name = "total_sewa", precision = 12, scale = 2, nullable = false)
-    private BigDecimal totalSewa = BigDecimal.ZERO;
+    @Column(name = "total_sewa", precision = 12, scale = 2, nullable = false) // Total biaya sewa
+    private BigDecimal totalSewa;
 
-    @Column(name = "denda", precision = 12, scale = 2, nullable = false)
-    private BigDecimal denda = BigDecimal.ZERO;
+    @Column(name = "denda", precision = 12, scale = 2, nullable = false) // Nominal denda keterlambatan
+    private BigDecimal denda;
 
-    @Column(name = "metode_pembayaran", length = 20)
+    @Column(name = "status", length = 20, nullable = false) // Status transaksi (BERJALAN / SELESAI)
+    private String status;
+
+    @Column(name = "metode_pembayaran", length = 20) // Metode pembayaran (CASH / TRANSFER)
     private String metodePembayaran;
 
-    @Column(name = "status_pembayaran", length = 20, nullable = false)
-    private String statusPembayaran = "BELUM_BAYAR";
-
-    @Column(name = "tgl_bayar")
-    private LocalDateTime tglBayar;
-
-    @Column(name = "status", length = 20, nullable = false)
-    private String status = "BERJALAN";
-
     public Integer getIdTransaksi() {
-        return idTransaksi;
+        return idTransaksi; // Mengambil ID transaksi
     }
 
     public Member getMember() {
-        return member;
+        return member; // Mengambil objek Member (bisa null jika member sudah dihapus)
     }
 
     public void setMember(Member member) {
-        this.member = member;
+        this.member = member; // Mengatur objek Member
+    }
+
+    public String getNamaMemberSnapshot() {
+        return namaMemberSnapshot; // Mengambil snapshot nama member
+    }
+
+    public void setNamaMemberSnapshot(String namaMemberSnapshot) {
+        this.namaMemberSnapshot = namaMemberSnapshot; // Menyimpan snapshot nama member
     }
 
     public Mobil getMobil() {
-        return mobil;
+        return mobil; // Mengambil objek Mobil
     }
 
     public void setMobil(Mobil mobil) {
-        this.mobil = mobil;
+        this.mobil = mobil; // Mengatur objek Mobil
     }
 
     public Pegawai getPegawai() {
-        return pegawai;
+        return pegawai; // Mengambil objek Pegawai
     }
 
     public void setPegawai(Pegawai pegawai) {
-        this.pegawai = pegawai;
+        this.pegawai = pegawai; // Mengatur objek Pegawai
     }
 
     public LocalDateTime getTglPinjam() {
-        return tglPinjam;
+        return tglPinjam; // Mengambil tanggal & waktu pinjam
     }
 
     public void setTglPinjam(LocalDateTime tglPinjam) {
-        this.tglPinjam = tglPinjam;
+        this.tglPinjam = tglPinjam; // Mengatur tanggal & waktu pinjam
     }
 
     public LocalDateTime getTglRencanaKembali() {
-        return tglRencanaKembali;
+        return tglRencanaKembali; // Mengambil tanggal & waktu rencana kembali
     }
 
     public void setTglRencanaKembali(LocalDateTime tglRencanaKembali) {
-        this.tglRencanaKembali = tglRencanaKembali;
+        this.tglRencanaKembali = tglRencanaKembali; // Mengatur tanggal & waktu rencana kembali
+    }
+
+    public LocalDateTime getTglKembaliAktual() {
+        return tglKembaliAktual; // Mengambil tanggal & waktu kembali aktual
+    }
+
+    public void setTglKembaliAktual(LocalDateTime tglKembaliAktual) {
+        this.tglKembaliAktual = tglKembaliAktual; // Mengatur tanggal & waktu kembali aktual
     }
 
     public BigDecimal getTotalSewa() {
-        return totalSewa;
+        return totalSewa; // Mengambil total biaya sewa
     }
 
     public void setTotalSewa(BigDecimal totalSewa) {
-        this.totalSewa = totalSewa;
+        this.totalSewa = totalSewa; // Mengatur total biaya sewa
     }
 
     public BigDecimal getDenda() {
-        return denda;
+        return denda; // Mengambil nominal denda
     }
 
     public void setDenda(BigDecimal denda) {
-        this.denda = denda;
-    }
-
-    public String getMetodePembayaran() {
-        return metodePembayaran;
-    }
-
-    public String getStatusPembayaran() {
-        return statusPembayaran;
+        this.denda = denda; // Mengatur nominal denda
     }
 
     public String getStatus() {
-        return status;
+        return status; // Mengambil status transaksi
+    }
+
+    public void setStatus(String status) {
+        this.status = status; // Mengatur status transaksi
+    }
+
+    public String getMetodePembayaran() {
+        return metodePembayaran; // Mengambil metode pembayaran
+    }
+
+    public void setMetodePembayaran(String metodePembayaran) {
+        this.metodePembayaran = metodePembayaran; // Mengatur metode pembayaran
     }
 }
