@@ -1,16 +1,17 @@
 package com.dwcarrental.model;
 
-import jakarta.persistence.Column; // Mengimpor anotasi pemetaan kolom
-import jakarta.persistence.Entity; // Menandai class sebagai entitas JPA
-import jakarta.persistence.FetchType; // Mengatur strategi fetch relasi
-import jakarta.persistence.GeneratedValue; // Mengatur strategi auto-increment primary key
-import jakarta.persistence.GenerationType; // Mengimpor jenis strategi generasi ID
-import jakarta.persistence.Id; // Menandai primary key entitas
-import jakarta.persistence.JoinColumn; // Mengatur kolom foreign key
-import jakarta.persistence.ManyToOne; // Menandai relasi many-to-one
-import jakarta.persistence.Table; // Menentukan nama tabel di database
-import java.math.BigDecimal; // Mengimpor BigDecimal untuk nilai uang/biaya
-import java.time.LocalDateTime; // Mengimpor LocalDateTime untuk waktu sewa dan kembali
+import java.math.BigDecimal; // Mengimpor anotasi pemetaan kolom
+import java.time.LocalDateTime; // Menandai class sebagai entitas JPA
+
+import jakarta.persistence.Column; // Mengatur strategi fetch relasi
+import jakarta.persistence.Entity; // Mengatur strategi auto-increment primary key
+import jakarta.persistence.FetchType; // Mengimpor jenis strategi generasi ID
+import jakarta.persistence.GeneratedValue; // Menandai primary key entitas
+import jakarta.persistence.GenerationType; // Mengatur kolom foreign key
+import jakarta.persistence.Id; // Menandai relasi many-to-one
+import jakarta.persistence.JoinColumn; // Menentukan nama tabel di database
+import jakarta.persistence.ManyToOne; // Mengimpor BigDecimal untuk nilai uang/biaya
+import jakarta.persistence.Table; // Mengimpor LocalDateTime untuk waktu sewa dan kembali
 
 @Entity // Mendaftarkan TransaksiSewa sebagai entitas JPA
 @Table(name = "transaksi_sewa") // Memetakan entitas ke tabel transaksi_sewa
@@ -56,6 +57,12 @@ public class TransaksiSewa {
 
     @Column(name = "metode_pembayaran", length = 20) // Metode pembayaran (CASH / TRANSFER)
     private String metodePembayaran;
+
+    @Column(name = "status_pembayaran", length = 20) // menyimpan status pembayaran transaksi
+    private String statusPembayaran;
+
+    @Column(name = "tgl_bayar")
+    private LocalDateTime tglBayar;
 
     public Integer getIdTransaksi() {
         return idTransaksi; // Mengambil ID transaksi
@@ -139,6 +146,26 @@ public class TransaksiSewa {
 
     public void setStatus(String status) {
         this.status = status; // Mengatur status transaksi
+    }
+
+    //mengambil status pembayaran
+    public String getStatusPembayaran() {
+        return statusPembayaran;
+    }
+
+    //mengatur status pembayaran
+    public void setStatusPembayaran(String statusPembayaran) {
+        this.statusPembayaran = statusPembayaran;
+    }
+
+    //mengambil tanggal pembayaran
+    public LocalDateTime getTglBayar() {
+        return tglBayar;
+    }
+
+    //mengatur tanggal pembayaran
+    public void setTglBayar(LocalDateTime tglBayar) {
+        this.tglBayar = tglBayar;
     }
 
     public String getMetodePembayaran() {

@@ -1,11 +1,13 @@
 package com.dwcarrental.repository;
 
-import com.dwcarrental.model.TransaksiSewa; // Mengimpor entitas TransaksiSewa
-import java.time.LocalDateTime; // Mengimpor LocalDateTime untuk pengecekan rentang waktu
-import java.util.List; // Mengimpor List untuk hasil query
-import org.springframework.data.jpa.repository.JpaRepository; // Mengimpor operasi CRUD dasar Spring Data JPA
-import org.springframework.data.jpa.repository.Query; // Mengimpor anotasi JPQL custom query
-import org.springframework.data.repository.query.Param; // Mengimpor anotasi parameter query
+import java.time.LocalDateTime; // Mengimpor entitas TransaksiSewa
+import java.util.List; // Mengimpor LocalDateTime untuk pengecekan rentang waktu
+
+import org.springframework.data.jpa.repository.JpaRepository; // Mengimpor List untuk hasil query
+import org.springframework.data.jpa.repository.Query; // Mengimpor operasi CRUD dasar Spring Data JPA
+import org.springframework.data.repository.query.Param; // Mengimpor anotasi JPQL custom query
+
+import com.dwcarrental.model.TransaksiSewa; // Mengimpor anotasi parameter query
 
 public interface TransaksiRepository extends JpaRepository<TransaksiSewa, Integer> {
 
@@ -33,5 +35,18 @@ public interface TransaksiRepository extends JpaRepository<TransaksiSewa, Intege
             @Param("tglKembali") LocalDateTime tglKembali
     );
 
+    //mengambil transaksi yang masih berjalan untuk proses pengembalian
+    @Query("""
+        SELECT t FROM TransaksiSewa t
+        LEFT JOIN FETCH t.member
+        JOIN FETCH t.mobil m
+        JOIN FETCH m.jenisMobil
+        JOIN FETCH m.cabang
+        JOIN FETCH t.pegawai
+        WHERE t.status = 'BERJALAN'
+        ORDER BY t.tglRencanaKembali ASC
+        """)
+    List<TransaksiSewa> ambilTransaksiBerjalan();
+    
     boolean existsByMember_IdMember(Integer idMember); // Mengecek apakah member masih terhubung dengan transaksi sewa
 }
