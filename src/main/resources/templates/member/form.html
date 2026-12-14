@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section}, 'member')}">
+<head>
+    <meta charset="UTF-8" /> <!-- Mengatur encoding karakter UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Menyesuaikan lebar layar -->
+    <title th:text="${modeEdit} ? 'Edit Member - DW Car Rental' : 'Tambah Member - DW Car Rental'">Form Member - DW Car Rental</title> <!-- Judul dinamis sesuai mode -->
+</head>
+<body>
+    <section> <!-- Konten utama yang disisipkan ke base.html -->
+        <div class="page-header"> <!-- Header form member -->
+            <h1 th:text="${modeEdit} ? 'Edit Data Member' : 'Tambah Member Baru'">Form Member</h1> <!-- Judul form dinamis -->
+            <a th:href="@{/member}" class="btn btn-secondary">Kembali ke Daftar</a> <!-- Kembali ke daftar member -->
+        </div>
+
+        <div th:if="${error}" class="error" th:text="${error}"></div> <!-- Menampilkan pesan error validasi -->
+
+        <form th:action="${modeEdit} ? @{/member/{id}/edit(id=${member.idMember != null ? member.idMember : idMemberEdit})} : @{/member/tambah}"
+              method="post"
+              class="form-card"> <!-- Mengirim data form ke endpoint tambah atau edit sesuai mode -->
+            <div class="form-group"> <!-- Input nama member -->
+                <label for="nama">Nama Lengkap</label>
+                <input id="nama"
+                       type="text"
+                       name="nama"
+                       maxlength="100"
+                       th:value="${member.nama}"
+                       required />
+            </div>
+
+            <div class="form-group"> <!-- Input nomor identitas unik -->
+                <label for="noIdentitas">No. Identitas (KTP/SIM)</label>
+                <input id="noIdentitas"
+                       type="text"
+                       name="noIdentitas"
+                       maxlength="30"
+                       th:value="${member.noIdentitas}"
+                       required />
+            </div>
+
+            <div class="form-group"> <!-- Input nomor telepon -->
+                <label for="telepon">Nomor Telepon</label>
+                <input id="telepon"
+                       type="text"
+                       name="telepon"
+                       maxlength="20"
+                       th:value="${member.telepon}"
+                       required />
+            </div>
+
+            <div class="form-group"> <!-- Input email opsional -->
+                <label for="email">Email (Opsional)</label>
+                <input id="email"
+                       type="email"
+                       name="email"
+                       maxlength="100"
+                       th:value="${member.email}" />
+            </div>
+
+            <div class="form-group"> <!-- Input alamat opsional -->
+                <label for="alamat">Alamat (Opsional)</label>
+                <input id="alamat"
+                       type="text"
+                       name="alamat"
+                       maxlength="255"
+                       th:value="${member.alamat}" />
+            </div>
+
+            <div class="form-group"> <!-- Input tanggal daftar -->
+                <label for="tglDaftar">Tanggal Daftar</label>
+                <input id="tglDaftar"
+                       type="date"
+                       name="tglDaftar"
+                       th:value="${member.tglDaftar != null ? #temporals.format(member.tglDaftar, 'yyyy-MM-dd') : ''}"
+                       required />
+            </div>
+
+            <div class="form-actions"> <!-- Tombol simpan dan batal -->
+                <button type="submit" class="btn" th:text="${modeEdit} ? 'Simpan Perubahan' : 'Simpan Member'">Simpan</button>
+                <a th:href="@{/member}" class="btn btn-secondary">Batal</a>
+            </div>
+        </form>
+    </section>
+</body>
+</html>

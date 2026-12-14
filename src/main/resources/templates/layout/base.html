@@ -22,8 +22,12 @@
             <a th:href="@{/mobil}" class="menu-item" th:classappend="${active == 'mobil'} ? 'active'">Mobil</a>
             <a th:href="@{/cabang}" class="menu-item" th:classappend="${active == 'cabang'} ? 'active'">Cabang</a>
             <hr>
-            <span class="menu-item disabled">Member</span>
-            <span class="menu-item disabled">Transaksi</span>
+            <a th:href="@{/member}"
+               class="menu-item"
+               th:classappend="${active == 'member'} ? 'active'">Member</a> <!-- Mengaktifkan tautan menu Member dan menandainya aktif saat active == 'member' -->
+            <a th:href="@{/transaksi}"
+               class="menu-item"
+               th:classappend="${active == 'transaksi'} ? 'active'">Transaksi</a>
             <a th:if="${sesi != null and sesi.admin}"
                th:href="@{/pegawai}"
                class="menu-item"

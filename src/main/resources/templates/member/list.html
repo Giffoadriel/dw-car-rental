@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section}, 'member')}">
+<head>
+    <meta charset="UTF-8" /> <!-- Mengatur encoding karakter UTF-8 -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /> <!-- Menyesuaikan lebar layar -->
+    <title>Daftar Member - DW Car Rental</title> <!-- Judul halaman daftar member -->
+</head>
+<body>
+    <section> <!-- Konten utama yang disisipkan ke base.html -->
+        <div class="page-header"> <!-- Header halaman dan tombol tambah member -->
+            <h1>Daftar Member</h1> <!-- Judul halaman -->
+            <a th:href="@{/member/tambah}" class="btn">+ Tambah Member</a> <!-- Tombol menuju form tambah member -->
+        </div>
+
+        <div th:if="${pesanSukses}" class="alert-success" th:text="${pesanSukses}"></div> <!-- Pesan sukses setelah tambah/edit/hapus -->
+        <div th:if="${error}" class="error" th:text="${error}"></div> <!-- Pesan error jika ada -->
+
+        <table class="table"> <!-- Tabel daftar member -->
+            <thead>
+                <tr>
+                    <th>ID</th> <!-- Kolom ID member -->
+                    <th>Nama</th> <!-- Kolom nama lengkap -->
+                    <th>No. Identitas</th> <!-- Kolom nomor identitas -->
+                    <th>Telepon</th> <!-- Kolom nomor telepon -->
+                    <th>Email</th> <!-- Kolom email -->
+                    <th>Alamat</th> <!-- Kolom alamat -->
+                    <th>Tanggal Daftar</th> <!-- Kolom tanggal daftar -->
+                    <th>Aksi</th> <!-- Kolom tombol aksi edit dan hapus -->
+                </tr>
+            </thead>
+            <tbody>
+                <tr th:if="${#lists.isEmpty(daftarMember)}"> <!-- Ditampilkan jika daftar member kosong -->
+                    <td colspan="8" class="muted">Belum ada data member.</td>
+                </tr>
+                <tr th:each="m : ${daftarMember}"> <!-- Iterasi setiap objek Member -->
+                    <td th:text="${m.idMember}">1</td> <!-- Menampilkan ID member -->
+                    <td th:text="${m.nama}">Nama Member</td> <!-- Menampilkan nama member -->
+                    <td th:text="${m.noIdentitas}">3201000000000001</td> <!-- Menampilkan nomor identitas -->
+                    <td th:text="${m.telepon}">081234567890</td> <!-- Menampilkan nomor telepon -->
+                    <td th:text="${m.email != null ? m.email : '-'}">-</td> <!-- Menampilkan email atau '-' jika kosong -->
+                    <td th:text="${m.alamat != null ? m.alamat : '-'}">-</td> <!-- Menampilkan alamat atau '-' jika kosong -->
+                    <td th:text="${m.tglDaftar != null ? #temporals.format(m.tglDaftar, 'dd-MM-yyyy') : '-'}">14-12-2026</td> <!-- Format tanggal daftar -->
+                    <td>
+                        <div class="aksi-member"> <!-- Membungkus tombol Edit dan Hapus secara horizontal -->
+                            <a th:href="@{/member/{id}/edit(id=${m.idMember})}" class="btn btn-secondary">Edit</a> <!-- Tautan ke halaman edit member -->
+                            <form th:action="@{/member/{id}/hapus(id=${m.idMember})}"
+                                  method="post"
+                                  onsubmit="return confirm('Yakin ingin menghapus data member ini?');"> <!-- Konfirmasi sebelum menghapus member -->
+                                <button type="submit" class="btn btn-danger">Hapus</button> <!-- Tombol submit hapus member -->
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+</body>
+</html>

@@ -122,3 +122,19 @@ h1 { margin: 0; font-size: 24px; }
 .badge-tersedia { background: #d1fae5; }
 .badge-disewa { background: #e5e7eb; }
 .badge-perawatan { background: #fde68a; }
+
+.aksi-kembali-form {
+    display: flex; /* Menyusun kontrol pengembalian secara rapi */
+    flex-wrap: wrap; /* Membungkus ke baris baru jika lebar kolom terbatas */
+    align-items: center; /* Menyejajarkan vertikal input dan tombol */
+    gap: 8px; /* Memberi jarak antar input, select, dan tombol */
+}
+
+.aksi-kembali-form input[type="datetime-local"],
+.aksi-kembali-form select {
+    padding: 6px 8px; /* Ukuran ringkas agar pas di dalam sel tabel */
+    border: 1px solid var(--border); /* Border seragam dengan komponen lain */
+    border-radius: 6px; /* Sudut membulat */
+    background: var(--white); /* Latar putih */
+    font-size: 13px; /* Ukuran teks pas untuk tabel */
+}
