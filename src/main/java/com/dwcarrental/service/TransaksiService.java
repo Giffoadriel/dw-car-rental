@@ -162,4 +162,5 @@ public class TransaksiService {
         long menitPerHari = 24L * 60L; // Jumlah menit dalam 1 hari
         return (menit + menitPerHari - 1L) / menitPerHari; // Pembulatan ke atas per hari
     }
+    
 }

@@ -36,7 +36,12 @@
                th:classappend="${active == 'member'} ? 'active'">Daftar Member</a>
             <a th:href="@{/transaksi}"
                class="menu-item"
+            <a th:href="@{/transaksi}"
+               class="menu-item"
                th:classappend="${active == 'transaksi'} ? 'active'">Daftar Transaksi</a>
+            <a th:href="@{/pengembalian}"
+               class="menu-item"
+               th:classappend="${active == 'pengembalian'} ? 'active'">Pengembalian &amp; Denda</a>
             <a th:href="@{/inspeksi}"
                class="menu-item"
                th:classappend="${active == 'inspeksi'} ? 'active'">Inspeksi Kondisi</a>
