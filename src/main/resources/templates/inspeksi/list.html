@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section}, 'inspeksi')}">
+<head>
+    <title>Inspeksi Kondisi Mobil - DW Car Rental</title>
+</head>
+<body>
+<section>
+    <div class="page-header">
+        <h1>Inspeksi Kondisi Mobil</h1>
+        <a class="btn" th:href="@{/inspeksi/tambah}">+ Tambah Inspeksi</a>
+    </div>
+
+    <div class="alert alert-success" th:if="${pesanSukses != null}" th:text="${pesanSukses}"></div>
+
+    <div class="card">
+        <form class="filter" th:action="@{/inspeksi}" method="get">
+            <select name="transaksi">
+                <option value="">Semua transaksi</option>
+                <option th:each="t : ${daftarTransaksi}"
+                        th:value="${t.idTransaksi}"
+                        th:selected="${filterTransaksi != null and filterTransaksi == t.idTransaksi}"
+                        th:text="${'#' + t.idTransaksi
+                                  + ' - ' + (t.mobil != null ? t.mobil.platNomor : '-')
+                                  + ' - ' + (t.member != null ? t.member.nama : '-')}">
+                    Transaksi
+                </option>
+            </select>
+            <button class="btn" type="submit">Filter</button>
+            <a class="btn btn-secondary" th:href="@{/inspeksi}">Reset</a>
+        </form>
+    </div>
+
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Transaksi</th>
+                    <th>Mobil</th>
+                    <th>Member</th>
+                    <th>Tipe</th>
+                    <th>Deskripsi</th>
+                    <th>Foto</th>
+                    <th>Waktu Catat</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="k : ${daftarInspeksi}">
+                    <td th:text="${k.idKondisi}">1</td>
+                    <td th:text="${k.transaksi != null ? '#' + k.transaksi.idTransaksi : '-'}">#1</td>
+                    <td th:text="${k.transaksi != null and k.transaksi.mobil != null
+                                  ? (k.transaksi.mobil.platNomor + ' - ' + k.transaksi.mobil.merk + ' ' + k.transaksi.mobil.model)
+                                  : '-'}">D 1234 ABC</td>
+                    <td th:text="${k.transaksi != null and k.transaksi.member != null ? k.transaksi.member.nama : '-'}">Nama Member</td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="${k.tipeCatatan == 'SEBELUM'} ? 'badge-sebelum' : (${k.tipeCatatan == 'SESUDAH'} ? 'badge-sesudah' : '')"
+                              th:text="${k.tipeCatatan}">SEBELUM</span>
+                    </td>
+                    <td th:text="${k.deskripsi}">Kondisi kendaraan</td>
+                    <td>
+                        <th:block th:if="${k.pathFoto != null and !#strings.isEmpty(k.pathFoto)}">
+                            <a th:if="${#strings.startsWith(k.pathFoto, 'img/') or #strings.startsWith(k.pathFoto, '/img/')}"
+                               th:href="@{'/' + ${#strings.replace(k.pathFoto, '^/+', '')}}"
+                               target="_blank">Lihat foto</a>
+                            <a th:unless="${#strings.startsWith(k.pathFoto, 'img/') or #strings.startsWith(k.pathFoto, '/img/')}"
+                               th:href="@{'/files/' + ${#strings.replace(#strings.replace(k.pathFoto, 'uploads/', ''), '^/+', '')}}"
+                               target="_blank">Lihat foto</a>
+                        </th:block>
+                        <span th:if="${k.pathFoto == null or #strings.isEmpty(k.pathFoto)}">-</span>
+                    </td>
+                    <td th:text="${k.waktuCatat != null ? #temporals.format(k.waktuCatat, 'dd-MM-yyyy HH:mm') : '-'}">15-12-2026 10:00</td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(daftarInspeksi)}">
+                    <td colspan="8">Belum ada data inspeksi.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</body>
+</html>
