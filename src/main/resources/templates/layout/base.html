@@ -25,6 +25,7 @@
             <span class="menu-label">Sprint 2</span>
             <span class="menu-item disabled">Member</span>
             <span class="menu-item disabled">Transaksi</span>
+            <a th:href="@{/inspeksi}" class="menu-item" th:classappend="${active == 'inspeksi'} ? 'active'">Inspeksi Kondisi</a>
             <a th:if="${sesi.admin}" th:href="@{/pegawai}" class="menu-item" th:classappend="${active == 'pegawai'} ? 'active'">Pegawai</a>
         </nav>
     </aside>
