@@ -1,9 +1,9 @@
-
 <!DOCTYPE html>
-<html xmlns:th="http://www.thymeleaf.org" th:fragment="layout(title, content, active)">
+<html xmlns:th="http://www.thymeleaf.org"
+      th:fragment="layout(title, content, active)">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title th:replace="${title}">DW Car Rental</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
 </head>
@@ -11,9 +11,9 @@
 <header class="navbar">
     <div class="brand">DW Car Rental</div>
     <div class="navbar-user" th:if="${sesi != null}">
-        <span th:text="${sesi.nama + ' (' + sesi.role + ')'}">Admin Pusat (ADMIN)</span>
+        <span th:text="${sesi.nama + ' (' + sesi.role + ')'}">Pegawai</span>
         <form th:action="@{/logout}" method="post">
-            <button class="btn btn-secondary" type="submit">Keluar</button>
+            <button type="submit" class="btn btn-secondary">Keluar</button>
         </form>
     </div>
 </header>
@@ -21,34 +21,25 @@
 <div class="shell">
     <aside class="sidebar">
         <nav>
-            <a th:href="@{/mobil}"
+            <a th:href="@{/}"
                class="menu-item"
-               th:classappend="${active == 'mobil'} ? 'active'">Daftar Mobil</a>
-
+               th:classappend="${active == 'dashboard'} ? 'active'">Daftar Mobil</a>
             <a th:href="@{/cabang}"
                class="menu-item"
                th:classappend="${active == 'cabang'} ? 'active'">Daftar Cabang</a>
-
             <a th:href="@{/jenis-mobil}"
                class="menu-item"
                th:classappend="${active == 'jenis-mobil'} ? 'active'">Kelola Mobil</a>
-
             <hr>
-
-            <span class="menu-label">Sprint 2</span>
-
             <a th:href="@{/member}"
                class="menu-item"
-               th:classappend="${active == 'member'} ? 'active'">Member</a>
-
+               th:classappend="${active == 'member'} ? 'active'">Daftar Member</a>
             <a th:href="@{/transaksi}"
                class="menu-item"
-               th:classappend="${active == 'transaksi'} ? 'active'">Transaksi</a>
-
+               th:classappend="${active == 'transaksi'} ? 'active'">Daftar Transaksi</a>
             <a th:href="@{/inspeksi}"
                class="menu-item"
                th:classappend="${active == 'inspeksi'} ? 'active'">Inspeksi Kondisi</a>
-
             <a th:if="${sesi != null and sesi.admin}"
                th:href="@{/pegawai}"
                class="menu-item"
@@ -57,7 +48,9 @@
     </aside>
 
     <main class="content">
-        <section th:replace="${content}">Isi halaman</section>
+        <section th:replace="${content}">
+            <p>Konten halaman</p>
+        </section>
     </main>
 </div>
 </body>
