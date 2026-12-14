@@ -34,6 +34,11 @@ public class LoginInterceptor implements HandlerInterceptor {
             return false; // Menghentikan request non-admin ke rute /pegawai
         }
 
+        if (path.startsWith("/cabang") && !"GET".equalsIgnoreCase(request.getMethod()) && !sesi.isAdmin()) { // Membatasi perubahan data cabang hanya untuk ADMIN
+            response.sendError(HttpServletResponse.SC_FORBIDDEN); // Mengembalikan status 403 Forbidden jika non-admin mengirim POST/perubahan cabang
+            return false; // Menghentikan request non-admin
+        }
+
         return true; // Mengizinkan request lanjut ke controller tujuan
     }
 }

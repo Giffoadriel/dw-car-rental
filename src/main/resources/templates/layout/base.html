@@ -19,8 +19,9 @@
 <div class="shell">
     <aside class="sidebar">
         <nav>
-            <a th:href="@{/mobil}" class="menu-item" th:classappend="${active == 'mobil'} ? 'active'">Mobil</a>
-            <a th:href="@{/cabang}" class="menu-item" th:classappend="${active == 'cabang'} ? 'active'">Cabang</a>
+            <a th:href="@{/mobil}" class="menu-item" th:classappend="${active == 'mobil'} ? 'active'">Daftar Mobil</a>
+            <a th:href="@{/cabang}" class="menu-item" th:classappend="${active == 'cabang'} ? 'active'">Daftar Cabang</a>
+            <a th:href="@{/jenis-mobil}" class="menu-item" th:classappend="${active == 'jenis-mobil'} ? 'active'">Kelola Mobil</a> <!-- Menambahkan menu Jenis Mobil ke sidebar dan menandai aktif saat active == 'jenis-mobil' -->
             <hr>
             <a th:href="@{/member}"
                class="menu-item"

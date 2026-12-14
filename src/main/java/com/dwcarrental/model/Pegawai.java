@@ -38,23 +38,47 @@ public class Pegawai {
         return idPegawai; // Mengembalikan ID pegawai
     }
 
+    public void setIdPegawai(Integer idPegawai) {
+        this.idPegawai = idPegawai; // Mengatur ID pegawai
+    }
+
     public String getNama() {
         return nama; // Mengembalikan nama pegawai
+    }
+
+    public void setNama(String nama) {
+        this.nama = nama; // Mengatur nama pegawai
     }
 
     public String getUsername() {
         return username; // Mengembalikan username pegawai
     }
 
+    public void setUsername(String username) {
+        this.username = username; // Mengatur username pegawai
+    }
+
     public String getPasswordHash() {
         return passwordHash; // Mengembalikan hash password pegawai
+    }
+
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash; // Mengatur hash password pegawai
     }
 
     public String getRole() {
         return role; // Mengembalikan role pegawai
     }
 
+    public void setRole(String role) {
+        this.role = role; // Mengatur role pegawai
+    }
+
     public Cabang getCabang() {
         return cabang; // Mengembalikan entitas cabang tempat pegawai bertugas
+    }
+
+    public void setCabang(Cabang cabang) {
+        this.cabang = cabang; // Mengatur entitas cabang tempat pegawai bertugas
     }
 }

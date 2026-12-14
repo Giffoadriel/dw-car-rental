@@ -10,6 +10,10 @@ public interface MobilRepository extends JpaRepository<Mobil, Integer> {
 
     long countByStatus(String status); // Menghitung jumlah mobil berdasarkan status
 
+    boolean existsByPlatNomorIgnoreCase(String platNomor); // Mengecek duplikasi plat nomor saat tambah unit baru
+
+    boolean existsByPlatNomorIgnoreCaseAndIdMobilNot(String platNomor, Integer idMobil); // Mengecek duplikasi plat nomor pada unit lain saat edit
+
     @Query("""
             SELECT m FROM Mobil m
             JOIN FETCH m.jenisMobil jm

@@ -9,25 +9,100 @@
     <div class="page-header">
         <h1>Daftar Cabang</h1>
     </div>
-    <table class="table">
-        <thead>
-            <tr>
-                <th>Nama cabang</th>
-                <th>Alamat</th>
-                <th>Telepon</th>
-            </tr>
-        </thead>
-        <tbody>
-            <tr th:each="cabang : ${daftarCabang}">
-                <td th:text="${cabang.namaCabang}">Cabang Pusat</td>
-                <td th:text="${cabang.alamat}">Jl. Dago No. 1</td>
-                <td th:text="${#strings.isEmpty(cabang.telepon) ? '-' : cabang.telepon}">022-111111</td>
-            </tr>
-            <tr th:if="${#lists.isEmpty(daftarCabang)}">
-                <td colspan="3">Belum ada data cabang.</td>
-            </tr>
-        </tbody>
-    </table>
+
+    <div th:if="${pesanSukses != null}" class="alert alert-success" th:text="${pesanSukses}"></div>
+    <div th:if="${pesanError != null}" class="alert alert-error" th:text="${pesanError}"></div>
+
+    <!-- Form Tambah / Edit Cabang: hanya tampil untuk ADMIN -->
+    <div class="card" th:if="${isAdmin}">
+        <h2 th:text="${modeEdit} ? 'Edit Data Cabang' : 'Tambah Cabang Baru'">Tambah Cabang Baru</h2>
+
+        <form th:action="${modeEdit} ? @{/cabang/{id}/update(id=${formCabang.idCabang})} : @{/cabang/simpan}"
+              method="post">
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="namaCabang">Nama Cabang</label>
+                    <input type="text"
+                           id="namaCabang"
+                           name="namaCabang"
+                           maxlength="100"
+                           placeholder="Contoh: Cabang Timur"
+                           th:value="${formCabang.namaCabang}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="alamat">Alamat</label>
+                    <input type="text"
+                           id="alamat"
+                           name="alamat"
+                           maxlength="255"
+                           placeholder="Contoh: Jl. Soekarno Hatta No. 10"
+                           th:value="${formCabang.alamat}"
+                           required>
+                </div>
+
+                <div class="form-group">
+                    <label for="telepon">Nomor Telepon</label>
+                    <input type="text"
+                           id="telepon"
+                           name="telepon"
+                           maxlength="20"
+                           placeholder="Contoh: 022-444444"
+                           th:value="${formCabang.telepon}">
+                </div>
+
+                <div class="form-group">
+                    <div class="actions">
+                        <button type="submit"
+                                class="btn"
+                                th:text="${modeEdit} ? 'Simpan Perubahan' : 'Simpan Cabang'">Simpan Cabang</button>
+                        <a th:if="${modeEdit}" th:href="@{/cabang}" class="btn btn-secondary">Batal</a>
+                    </div>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Tabel Daftar Cabang -->
+    <div class="card">
+        <h2>Daftar Cabang</h2>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>No</th>
+                    <th>Nama Cabang</th>
+                    <th>Alamat</th>
+                    <th>Telepon</th>
+                    <th th:if="${isAdmin}">Aksi</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:if="${#lists.isEmpty(daftarCabang)}">
+                    <td th:attr="colspan=${isAdmin ? 5 : 4}">Belum ada data cabang.</td>
+                </tr>
+                <tr th:each="c, iterStat : ${daftarCabang}">
+                    <td th:text="${iterStat.count}">1</td>
+                    <td th:text="${c.namaCabang}">Cabang Pusat</td>
+                    <td th:text="${c.alamat}">Jl. Dago No. 1</td>
+                    <td th:text="${c.telepon != null and !#strings.isEmpty(c.telepon) ? c.telepon : '-'}">022-111111</td>
+                    <td th:if="${isAdmin}">
+                        <div class="actions">
+                            <a th:href="@{/cabang(editId=${c.idCabang})}" class="btn btn-secondary">Edit</a>
+                            <form th:action="@{/cabang/{id}/hapus(id=${c.idCabang})}"
+                                  method="post"
+                                  class="inline-form"
+                                  onsubmit="return confirm('Yakin ingin menghapus cabang ini?');">
+                                <button type="submit" class="btn btn-danger">Hapus</button>
+                            </form>
+                        </div>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
 </section>
 </body>
 </html>
