@@ -21,7 +21,7 @@
             <tr th:each="cabang : ${daftarCabang}">
                 <td th:text="${cabang.namaCabang}">Cabang Pusat</td>
                 <td th:text="${cabang.alamat}">Jl. Dago No. 1</td>
-                <td th:text="${cabang.telepon}">022-111111</td>
+                <td th:text="${#strings.isEmpty(cabang.telepon) ? '-' : cabang.telepon}">022-111111</td>
             </tr>
             <tr th:if="${#lists.isEmpty(daftarCabang)}">
                 <td colspan="3">Belum ada data cabang.</td>
