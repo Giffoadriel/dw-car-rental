@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section}, 'inspeksi')}">
+<head>
+    <title>Tambah Inspeksi - DW Car Rental</title>
+</head>
+<body>
+<section>
+    <div class="page-header">
+        <h1>Tambah Inspeksi Kondisi Mobil</h1>
+    </div>
+
+    <div class="form-card">
+        <div class="alert alert-error" th:if="${error != null}" th:text="${error}"></div>
+        <form class="data-form" th:action="@{/inspeksi/tambah}" method="post" enctype="multipart/form-data">
+            <label for="idTransaksi">Transaksi penyewaan</label>
+            <select id="idTransaksi" name="idTransaksi" required>
+                <option value="">-- Pilih transaksi --</option>
+                <option th:each="t : ${daftarTransaksi}"
+                        th:value="${t.idTransaksi}"
+                        th:selected="${pilihTransaksi != null and pilihTransaksi == t.idTransaksi}"
+                        th:text="${'#' + t.idTransaksi
+                                  + ' | ' + (t.mobil != null ? t.mobil.platNomor : '-')
+                                  + ' | ' + (t.member != null ? t.member.nama : '-')
+                                  + ' | ' + (t.status != null ? t.status : '-')}">
+                    Transaksi
+                </option>
+            </select>
+
+            <label for="tipeCatatan">Tahap inspeksi</label>
+            <select id="tipeCatatan" name="tipeCatatan" required>
+                <option value="">-- Pilih tahap --</option>
+                <option value="SEBELUM" th:selected="${tipeCatatan == 'SEBELUM'}">Sebelum mobil diserahkan</option>
+                <option value="SESUDAH" th:selected="${tipeCatatan == 'SESUDAH'}">Sesudah mobil dikembalikan</option>
+            </select>
+
+            <label for="deskripsi">Deskripsi kondisi</label>
+            <textarea id="deskripsi" name="deskripsi" rows="4" maxlength="255" required
+                      placeholder="Contoh: Bodi bersih, tidak ada goresan, ban dalam kondisi baik."
+                      th:text="${deskripsi}"></textarea>
+
+            <label for="foto">Foto kondisi mobil (bisa pilih beberapa foto)</label>
+            <input id="foto" type="file" name="foto" accept=".jpg,.jpeg,.png,image/jpeg,image/png" multiple required>
+            <small class="muted">Format JPG/JPEG/PNG. Maksimal 5 MB untuk setiap foto.</small>
+
+            <div class="form-actions">
+                <a class="btn btn-secondary" th:href="@{/inspeksi}">Batal</a>
+                <button class="btn" type="submit">Simpan Inspeksi</button>
+            </div>
+        </form>
+    </div>
+</section>
+</body>
+</html>

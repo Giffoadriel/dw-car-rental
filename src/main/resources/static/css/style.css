@@ -110,13 +110,78 @@ body {
     color: #0f172a;
 }
 
-/* Card & Form Grid Seragam */
+/* Ringkasan Status (.cards / Tersedia / Disewa / Perawatan) */
+.cards,
+.summary-grid,
+.stats-grid,
+.status-summary {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(160px, 1fr));
+    gap: 14px;
+    margin: 16px 0 20px;
+}
+
+.cards .card,
+.summary-item,
+.stat-card,
+.status-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-left: 4px solid #cbd5e1;
+    border-radius: 10px;
+    padding: 16px 20px;
+    margin-bottom: 0;
+    box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03);
+}
+
+.cards .card:nth-child(1),
+.summary-item:nth-child(1),
+.stat-card:nth-child(1),
+.status-card:nth-child(1) {
+    border-left-color: #16a34a;
+}
+
+.cards .card:nth-child(2),
+.summary-item:nth-child(2),
+.stat-card:nth-child(2),
+.status-card:nth-child(2) {
+    border-left-color: #2563eb;
+}
+
+.cards .card:nth-child(3),
+.summary-item:nth-child(3),
+.stat-card:nth-child(3),
+.status-card:nth-child(3) {
+    border-left-color: #d97706;
+}
+
+.card-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.card-value,
+.summary-count,
+.stat-value,
+.status-count {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #0f172a;
+    line-height: 1;
+}
+
+/* Card Kontainer Umum */
 .card {
     background-color: #ffffff;
     border: 1px solid #e5e7eb;
     border-radius: 12px;
     padding: 20px 24px;
-    margin-bottom: 20px;
+    margin-bottom: 18px;
     box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
 }
 
@@ -128,6 +193,43 @@ body {
     color: #0f172a;
 }
 
+/* Filter Bar Seragam (Daftar Mobil & Inspeksi) */
+.filter,
+.filter-bar {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.filter input[type="text"],
+.filter input[type="search"],
+.filter select,
+.filter-bar input[type="text"],
+.filter-bar input[type="search"],
+.filter-bar select {
+    min-width: 190px;
+    height: 38px;
+    padding: 0 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-family: inherit;
+    color: #0f172a;
+    background-color: #ffffff;
+}
+
+.filter input:focus,
+.filter select:focus,
+.filter-bar input:focus,
+.filter-bar select:focus {
+    outline: none;
+    border-color: #2563eb;
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+}
+
+/* Form Grid & Form Card */
 .form-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(180px, 1fr));
@@ -172,7 +274,6 @@ body {
     resize: vertical;
 }
 
-/* Gaya Form & Notifikasi Tambahan (Inspeksi / Form Khusus) */
 .form-card {
     max-width: 680px;
     padding: 24px;
@@ -219,6 +320,20 @@ body {
     color: #166534;
     background-color: #dcfce7;
     border-radius: 8px;
+    margin-bottom: 16px;
+}
+
+.error {
+    padding: 12px 16px;
+    color: #991b1b;
+    background-color: #fee2e2;
+    border-radius: 8px;
+    margin-bottom: 12px;
+}
+
+.muted {
+    color: #64748b;
+    font-size: 0.85rem;
 }
 
 /* Tombol & Aksi */
@@ -238,7 +353,8 @@ body {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 9px 14px;
+    height: 38px;
+    padding: 0 15px;
     border: 1px solid #0f172a;
     border-radius: 8px;
     background-color: #0f172a;
@@ -247,6 +363,7 @@ body {
     font-weight: 500;
     font-family: inherit;
     text-decoration: none;
+    white-space: nowrap;
     cursor: pointer;
     transition: background-color 0.15s ease, border-color 0.15s ease;
 }
@@ -308,7 +425,10 @@ body {
 .table {
     width: 100%;
     border-collapse: collapse;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 12px;
 }
 
 .table thead th {
@@ -328,22 +448,41 @@ body {
     vertical-align: middle;
 }
 
+.table tbody tr:last-child td {
+    border-bottom: none;
+}
+
 .table tbody tr:hover {
     background-color: #f8fafc;
 }
 
-/* Badge Status */
+.table a {
+    color: #2563eb;
+    font-weight: 500;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.table a:hover {
+    text-decoration: underline;
+}
+
+/* Badge Status & Tipe Inspeksi */
 .badge {
     display: inline-block;
     padding: 4px 10px;
     border-radius: 999px;
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     font-weight: 600;
     line-height: 1.2;
+    white-space: nowrap;
+    background-color: #e2e8f0;
+    color: #334155;
 }
 
 .badge-tersedia,
-.badge-selesai {
+.badge-selesai,
+.badge-sebelum {
     background-color: #dcfce7;
     color: #166534;
 }
@@ -353,15 +492,20 @@ body {
     color: #1e40af;
 }
 
-.badge-perawatan {
+.badge-perawatan,
+.badge-sesudah {
     background-color: #fef3c7;
     color: #92400e;
 }
 
 /* Responsif */
 @media (max-width: 1024px) {
-    .content .form-grid {
-        grid-template-columns: repeat(2, minmax(180px, 1fr));
+    .content .form-grid,
+    .cards,
+    .summary-grid,
+    .stats-grid,
+    .status-summary {
+        grid-template-columns: repeat(2, minmax(160px, 1fr));
     }
 }
 
@@ -378,6 +522,13 @@ body {
 
     .content {
         padding: 20px 16px;
+    }
+
+    .cards,
+    .summary-grid,
+    .stats-grid,
+    .status-summary {
+        grid-template-columns: 1fr;
     }
 }
 
