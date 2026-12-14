@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html xmlns:th="http://www.thymeleaf.org" th:fragment="layout(title, content, active)">
 <head>
@@ -16,25 +17,45 @@
         </form>
     </div>
 </header>
+
 <div class="shell">
     <aside class="sidebar">
         <nav>
-            <a th:href="@{/mobil}" class="menu-item" th:classappend="${active == 'mobil'} ? 'active'">Daftar Mobil</a>
-            <a th:href="@{/cabang}" class="menu-item" th:classappend="${active == 'cabang'} ? 'active'">Daftar Cabang</a>
-            <a th:href="@{/jenis-mobil}" class="menu-item" th:classappend="${active == 'jenis-mobil'} ? 'active'">Kelola Mobil</a> <!-- Menambahkan menu Jenis Mobil ke sidebar dan menandai aktif saat active == 'jenis-mobil' -->
+            <a th:href="@{/mobil}"
+               class="menu-item"
+               th:classappend="${active == 'mobil'} ? 'active'">Daftar Mobil</a>
+
+            <a th:href="@{/cabang}"
+               class="menu-item"
+               th:classappend="${active == 'cabang'} ? 'active'">Daftar Cabang</a>
+
+            <a th:href="@{/jenis-mobil}"
+               class="menu-item"
+               th:classappend="${active == 'jenis-mobil'} ? 'active'">Kelola Mobil</a>
+
             <hr>
+
+            <span class="menu-label">Sprint 2</span>
+
             <a th:href="@{/member}"
                class="menu-item"
-               th:classappend="${active == 'member'} ? 'active'">Member</a> <!-- Mengaktifkan tautan menu Member dan menandainya aktif saat active == 'member' -->
+               th:classappend="${active == 'member'} ? 'active'">Member</a>
+
             <a th:href="@{/transaksi}"
                class="menu-item"
                th:classappend="${active == 'transaksi'} ? 'active'">Transaksi</a>
+
+            <a th:href="@{/inspeksi}"
+               class="menu-item"
+               th:classappend="${active == 'inspeksi'} ? 'active'">Inspeksi Kondisi</a>
+
             <a th:if="${sesi != null and sesi.admin}"
                th:href="@{/pegawai}"
                class="menu-item"
                th:classappend="${active == 'pegawai'} ? 'active'">Pegawai</a>
         </nav>
     </aside>
+
     <main class="content">
         <section th:replace="${content}">Isi halaman</section>
     </main>

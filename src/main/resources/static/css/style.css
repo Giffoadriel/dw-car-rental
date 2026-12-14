@@ -387,36 +387,6 @@ body {
     border-bottom: none;
 }
 
-/* Badge status */
-.badge {
-    display: inline-block;
-    padding: 3px 8px;
-    border-radius: 6px;
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    background-color: #e5e7eb;
-    color: #1f2937;
-    white-space: nowrap;
-}
-
-.badge-tersedia,
-.badge-selesai {
-    background-color: #dcfce7;
-    color: #166534;
-}
-
-.badge-disewa {
-    background-color: #e0e7ff;
-    color: #1e40af;
-}
-
-.badge-perawatan {
-    background-color: #fef3c7;
-    color: #92400e;
-}
-
-/* Responsif */
 @media (max-width: 1024px) {
     .content .form-grid {
         grid-template-columns: repeat(2, minmax(180px, 1fr));
