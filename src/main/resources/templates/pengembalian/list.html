@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      th:replace="~{layout/base :: layout(~{::title}, ~{::section}, 'pengembalian')}">
+<head>
+    <title>Pengembalian & Denda - DW Car Rental</title>
+</head>
+<body>
+<section>
+    <div class="page-header">
+        <h1>Pengembalian & Denda</h1>
+    </div>
+
+    <div class="alert alert-success" th:if="${pesanSukses != null}" th:text="${pesanSukses}"></div>
+    <div class="alert alert-error" th:if="${error != null}" th:text="${error}"></div>
+
+    <div class="card form-card">
+        <h2>Proses Pengembalian Mobil</h2>
+        <form class="data-form" th:action="@{/pengembalian/proses}" method="post">
+            <label for="idTransaksi">Transaksi berjalan</label>
+            <select id="idTransaksi" name="idTransaksi" required>
+                <option value="">-- Pilih transaksi berjalan --</option>
+                <option th:each="t : ${transaksiBerjalan}"
+                        th:value="${t.idTransaksi}"
+                        th:selected="${pilihTransaksi != null and pilihTransaksi == t.idTransaksi}"
+                        th:text="${'#' + t.idTransaksi
+                                  + ' | ' + (t.mobil != null ? t.mobil.platNomor : '-')
+                                  + ' | ' + (t.member != null ? t.member.nama : '-')
+                                  + ' | Rencana kembali: ' + (t.tglRencanaKembali != null ? #temporals.format(t.tglRencanaKembali, 'dd-MM-yyyy HH:mm') : '-')}">
+                    Transaksi
+                </option>
+            </select>
+
+            <label for="tglKembaliAktual">Tanggal & waktu kembali aktual</label>
+            <input id="tglKembaliAktual"
+                   type="datetime-local"
+                   name="tglKembaliAktual"
+                   th:value="${tglKembaliAktual != null ? #temporals.format(tglKembaliAktual, 'yyyy-MM-dd''T''HH:mm') : ''}"
+                   required>
+
+            <div class="form-actions">
+                <button class="btn" type="submit">Proses Pengembalian</button>
+            </div>
+        </form>
+    </div>
+
+    <div class="card">
+        <h2>Riwayat Transaksi & Denda</h2>
+        <div class="table-responsive">
+            <table class="table">
+                <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Mobil</th>
+                    <th>Member</th>
+                    <th>Tgl Pinjam</th>
+                    <th>Rencana Kembali</th>
+                    <th>Kembali Aktual</th>
+                    <th>Status</th>
+                    <th>Denda</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="t : ${daftarTransaksi}">
+                    <td th:text="${'#' + t.idTransaksi}">#1</td>
+                    <td th:text="${t.mobil != null ? (t.mobil.platNomor + ' - ' + t.mobil.merk + ' ' + t.mobil.model) : '-'}">B 1234 AB</td>
+                    <td th:text="${t.member != null ? t.member.nama : '-'}">Nama Member</td>
+                    <td th:text="${t.tglPinjam != null ? #temporals.format(t.tglPinjam, 'dd-MM-yyyy HH:mm') : '-'}">-</td>
+                    <td th:text="${t.tglRencanaKembali != null ? #temporals.format(t.tglRencanaKembali, 'dd-MM-yyyy HH:mm') : '-'}">-</td>
+                    <td th:text="${t.tglKembaliAktual != null ? #temporals.format(t.tglKembaliAktual, 'dd-MM-yyyy HH:mm') : '-'}">-</td>
+                    <td>
+                        <span class="badge"
+                              th:classappend="${t.status == 'SELESAI'} ? 'badge-selesai' : (${t.status == 'BERJALAN'} ? 'badge-disewa' : '')"
+                              th:text="${t.status}">BERJALAN</span>
+                    </td>
+                    <td th:text="${t.denda != null ? ('Rp ' + t.denda) : 'Rp 0'}">Rp 0</td>
+                </tr>
+                <tr th:if="${#lists.isEmpty(daftarTransaksi)}">
+                    <td colspan="8">Belum ada data transaksi.</td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</section>
+</body>
+</html>
